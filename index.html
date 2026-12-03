@@ -73,8 +73,8 @@
   .actions{display:flex;flex-wrap:wrap;gap:12px}
   .dots{width:100%;max-width:380px;justify-self:center}
   .dots svg{width:100%;height:auto;overflow:visible}
-  .dots circle,.fb-ph circle{fill:var(--navy);transform-box:fill-box;transform-origin:center;animation:breathe 6s ease-in-out infinite}
-  .dots .d2,.fb-ph .d2{animation-delay:-1.5s} .dots .d3,.fb-ph .d3{animation-delay:-3s} .dots .d4,.fb-ph .d4{animation-delay:-4.5s}
+  .dots circle{fill:var(--navy);transform-box:fill-box;transform-origin:center;animation:breathe 6s ease-in-out infinite}
+  .dots .d2{animation-delay:-1.5s} .dots .d3{animation-delay:-3s} .dots .d4{animation-delay:-4.5s}
   @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(.86)}}
 
   /* about band */
@@ -104,16 +104,45 @@
   .act p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
   .act p b{color:var(--ink)}
 
-  /* facebook feed */
-  .feed{padding:96px 0}
-  .feed-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
-  .feed-grid > div > p{color:var(--muted);font-size:18px;margin:16px 0 28px;max-width:26em}
-  .fb-box{width:100%;max-width:500px;height:640px;justify-self:center;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--tint)}
-  .fb-box iframe{display:block;border:0;width:100%;height:100%}
-  .fb-ph{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:40px}
-  .fb-ph svg{width:96px;height:96px;overflow:visible}
-  .fb-ph strong{font-size:20px;font-weight:600;max-width:16em}
-  .fb-ph small{color:var(--muted);font-size:13px;max-width:26em}
+  /* mural */
+  .mural{padding:104px 0 96px}
+  .mural .head{margin-bottom:8px}
+  .yr{display:flex;align-items:center;gap:24px;margin:64px 0 28px;font-weight:200;font-size:clamp(40px,5vw,60px);line-height:1;letter-spacing:-.02em;color:var(--navy)}
+  .yr::after{content:"";flex:1;height:1px;background:var(--line)}
+  .wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 22px}
+  .tile{margin:0;display:flex;flex-direction:column}
+  .frame{position:relative;display:block;width:100%;aspect-ratio:1;padding:0;border:0;border-radius:4px;background:var(--tint);cursor:zoom-in;font:inherit;color:inherit}
+  .frame img{position:absolute;left:50%;top:50%;width:var(--w);height:auto;aspect-ratio:var(--ar);object-fit:cover;transform:translate(-50%,-50%);
+    box-shadow:0 1px 2px rgba(0,27,59,.10),0 18px 30px -20px rgba(0,27,59,.55);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+  .frame:hover img,.frame:focus-visible img{transform:translate(-50%,calc(-50% - 5px));box-shadow:0 2px 4px rgba(0,27,59,.10),0 26px 40px -22px rgba(0,27,59,.6)}
+  .frame:focus-visible{outline:2px solid var(--navy);outline-offset:4px}
+  .frame-quote{display:flex;flex-direction:column;justify-content:space-between;padding:11%;background:var(--navy);color:#fff;cursor:default}
+  .frame-quote svg{width:34px;height:34px}
+  .frame-quote circle{fill:#fff}
+  .frame-quote blockquote{margin:0;font-weight:300;font-size:clamp(18px,1.9vw,24px);line-height:1.22;letter-spacing:-.005em}
+  .tile figcaption{padding:18px 2px 0}
+  .m-meta{display:block;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
+  .m-title{display:block;font-weight:600;font-size:17px;line-height:1.3;margin-top:8px;color:var(--ink)}
+  .m-title .bk{font-weight:300}
+  .m-text{display:block;color:var(--muted);font-size:14.5px;line-height:1.5;margin-top:6px}
+  .mural-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 18px;margin-top:80px;padding-top:40px;border-top:1px solid var(--line)}
+  .mural-foot p{margin:0 8px 0 0;color:var(--muted);font-size:17px}
+
+  /* lightbox */
+  html.lb-on{overflow:hidden}
+  .lb{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:rgba(0,14,32,.97);color:#fff}
+  .lb[open]{display:flex;align-items:center;justify-content:center}
+  .lb::backdrop{background:rgba(0,14,32,.5);backdrop-filter:blur(6px)}
+  .lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:20px;max-width:min(88vw,1100px);padding:0 12px}
+  .lb img{display:block;max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:2px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+  .lb figcaption{text-align:center;max-width:40em}
+  .lb .m-meta{color:#9FB6D6} .lb .m-title{color:#fff;font-size:19px} .lb .m-title .bk,.lb .m-title .in{color:#9FB6D6} .lb .m-text{color:#C9D6E8;font-size:15.5px}
+  .lb-btn{position:absolute;display:grid;place-items:center;width:48px;height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;transition:background .2s}
+  .lb-btn:hover{background:rgba(255,255,255,.16)}
+  .lb-btn svg{width:20px;height:20px}
+  .lb-x{top:20px;right:20px}
+  .lb-prev{left:24px;top:50%;transform:translateY(-50%)}
+  .lb-next{right:24px;top:50%;transform:translateY(-50%)}
 
   /* join + donate */
   .cta{padding:96px 0 40px}
@@ -151,8 +180,7 @@
     .hero{padding:48px 0 60px}
     .hero-grid{grid-template-columns:1fr;gap:40px}
     .dots{max-width:220px;justify-self:start;order:-1}
-    .feed-grid{grid-template-columns:1fr;gap:32px}
-    .fb-box{justify-self:start}
+    .wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px}
     .grid{grid-template-columns:1fr 1fr}
     .split,.contact-box{grid-template-columns:1fr}
   }
@@ -165,10 +193,20 @@
     .cta{padding:64px 0 24px}
     .panel,.box{padding:32px 26px}
     .dots{max-width:150px}
-    .feed{padding:64px 0}
-    .fb-box{height:560px}
+    .mural{padding:64px 0}
+    .yr{margin:44px 0 20px}
+    .tile figcaption{padding-top:12px}
+    .m-meta{font-size:10.5px;letter-spacing:.1em}
+    .m-title{font-size:15px;margin-top:5px}
+    .m-text{font-size:13.5px}
+    .frame-quote{padding:10%}
+    .frame-quote svg{width:24px;height:24px}
+    .frame-quote blockquote{font-size:15.5px}
+    .mural-foot{margin-top:56px}
+    .lb-prev,.lb-next{top:auto;bottom:20px;transform:none}
+    .lb img{max-height:62vh}
   }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dots circle,.fb-ph circle{animation:none}.btn{transition:none}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dots circle{animation:none}.btn,.frame img{transition:none}}
 </style>
 </head>
 <body>
@@ -180,7 +218,7 @@
       <ul>
         <li><a href="#about"><span lang="en">About</span><span lang="pt">Quem somos</span><span lang="es">Quiénes somos</span></a></li>
         <li><a href="#activities"><span lang="en">Activities</span><span lang="pt">Atividades</span><span lang="es">Actividades</span></a></li>
-        <li><a href="#photos"><span lang="en">Photos</span><span lang="pt">Fotos</span><span lang="es">Fotos</span></a></li>
+        <li><a href="#mural">Mural</a></li>
         <li><a href="#join"><span lang="en">Join</span><span lang="pt">Ser membro</span><span lang="es">Hazte socio</span></a></li>
         <li><a href="#donate"><span lang="en">Donate</span><span lang="pt">Donativos</span><span lang="es">Donar</span></a></li>
         <li><a href="#contact"><span lang="en">Contact</span><span lang="pt">Contacto</span><span lang="es">Contacto</span></a></li>
@@ -268,27 +306,159 @@
   </section>
 
 
-  <section class="feed" id="photos">
-    <div class="wrap feed-grid">
-      <div>
-        <div class="kicker"><span lang="en">In pictures</span><span lang="pt">Em imagens</span><span lang="es">En imágenes</span></div>
-        <h2><span lang="en">Follow our <strong>activities</strong></span><span lang="pt">Acompanhe as nossas <strong>atividades</strong></span><span lang="es">Sigue nuestras <strong>actividades</strong></span></h2>
-        <p><span lang="en">Photos and news from every activity, straight from our Facebook page.</span><span lang="pt">Fotos e novidades de cada atividade, diretamente da nossa página de Facebook.</span><span lang="es">Fotos y novedades de cada actividad, directamente desde nuestra página de Facebook.</span></p>
-        <div class="social">
-          <a class="btn btn-line" href="https://www.facebook.com/guimaraesinvolve" target="_blank" rel="noopener">Facebook<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h8v8M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="btn btn-line" href="https://www.instagram.com/guimaraesinvolve/" target="_blank" rel="noopener">Instagram<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h8v8M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <section class="mural" id="mural">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="kicker"><span lang="en">In pictures</span><span lang="pt">Em imagens</span><span lang="es">En imágenes</span></div>
+          <h2><span lang="en">Moments from our <strong>activities</strong></span><span lang="pt">Mural de <strong>atividades</strong></span><span lang="es">Mural de <strong>actividades</strong></span></h2>
         </div>
+        <p><span lang="en">Ideas, celebrations and encounters since 2023. Click an image to see it in full.</span><span lang="pt">Ideias, celebrações e encontros desde 2023. Clique numa imagem para a ver em grande.</span><span lang="es">Ideas, celebraciones y encuentros desde 2023. Haz clic en una imagen para verla en grande.</span></p>
       </div>
-      <div class="fb-box" id="fb-box">
-        <div class="fb-ph">
-          <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="d1" cx="50" cy="19" r="15"/><circle class="d2" cx="19" cy="50" r="15"/><circle class="d3" cx="81" cy="50" r="15"/><circle class="d4" cx="50" cy="81" r="15"/></svg>
-          <strong><span lang="en">See our latest posts and photos</span><span lang="pt">Veja as nossas últimas publicações e fotos</span><span lang="es">Mira nuestras últimas publicaciones y fotos</span></strong>
-          <button type="button" class="btn btn-navy" id="fb-load"><span lang="en">Show Facebook posts</span><span lang="pt">Mostrar publicações do Facebook</span><span lang="es">Mostrar publicaciones de Facebook</span></button>
-          <small><span lang="en">This loads content from Facebook (Meta), which may use cookies.</span><span lang="pt">Isto carrega conteúdo do Facebook (Meta), que pode usar cookies.</span><span lang="es">Esto carga contenido de Facebook (Meta), que puede usar cookies.</span></small>
-        </div>
+      <h3 class="yr"><span>2026</span></h3>
+      <div class="wall">
+          <figure class="tile">
+            <div class="frame frame-quote"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="d1" cx="50" cy="19" r="15"/><circle class="d2" cx="19" cy="50" r="15"/><circle class="d3" cx="81" cy="50" r="15"/><circle class="d4" cx="50" cy="81" r="15"/></svg><blockquote><span lang="en">Different backgrounds. Shared experiences. One city.</span><span lang="pt">Origens diferentes. Experiências partilhadas. Uma cidade.</span><span lang="es">Orígenes diferentes. Experiencias compartidas. Una ciudad.</span></blockquote></div>
+            <figcaption><span class="m-meta"><span lang="en">Sep – Nov 2026</span><span lang="pt">set – nov 2026</span><span lang="es">sept – nov 2026</span></span><span class="m-title"><span lang="en">Green Voices</span><span lang="pt">Green Voices</span><span lang="es">Green Voices</span></span><span class="m-text"><span lang="en">Workshops on nature-based solutions with Laboratório da Paisagem — including a family session on waste.</span><span lang="pt">Workshops sobre soluções baseadas na natureza com o Laboratório da Paisagem — incluindo uma sessão em família sobre resíduos.</span><span lang="es">Talleres sobre soluciones basadas en la naturaleza con el Laboratório da Paisagem — incluida una sesión en familia sobre residuos.</span></span></figcaption>
+          </figure>
+          <figure class="tile">
+            <button type="button" class="frame" data-full="img/mural/2026-speakup.jpg" style="--w:84%;--ar:1.0000">
+              <img src="img/mural/t/2026-speakup.jpg" width="520" height="520" alt="SPEAK UP partners at dinner in the historic centre of Guimarães" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="m-meta"><span lang="en">16–19 Oct 2026 · Guimarães</span><span lang="pt">16–19 out 2026 · Guimarães</span><span lang="es">16–19 oct 2026 · Guimarães</span></span><span class="m-title"><span lang="en">SPEAK UP · Erasmus+</span><span lang="pt">SPEAK UP · Erasmus+</span><span lang="es">SPEAK UP · Erasmus+</span></span><span class="m-text"><span lang="en">Guimarães hosted the project’s kick-off meeting, with partners from Türkiye, North Macedonia and Latvia.</span><span lang="pt">Guimarães recebeu a reunião de arranque do projeto, com parceiros da Turquia, Macedónia do Norte e Letónia.</span><span lang="es">Guimarães acogió la reunión de arranque del proyecto, con socios de Turquía, Macedonia del Norte y Letonia.</span></span></figcaption>
+          </figure>
+          <figure class="tile">
+            <button type="button" class="frame" data-full="img/mural/2026-speakup-lunch.jpg" style="--w:84%;--ar:1.3333">
+              <img src="img/mural/t/2026-speakup-lunch.jpg" width="520" height="390" alt="SPEAK UP partners sharing a meal outdoors" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="m-meta"><span lang="en">16–19 Oct 2026 · Guimarães</span><span lang="pt">16–19 out 2026 · Guimarães</span><span lang="es">16–19 oct 2026 · Guimarães</span></span><span class="m-title"><span lang="en">SPEAK UP · Erasmus+</span><span lang="pt">SPEAK UP · Erasmus+</span><span lang="es">SPEAK UP · Erasmus+</span></span><span class="m-text"><span lang="en">Getting to know the city — and each other — around the table.</span><span lang="pt">Conhecer a cidade — e conhecermo-nos — à volta da mesa.</span><span lang="es">Conocer la ciudad — y conocernos — alrededor de la mesa.</span></span></figcaption>
+          </figure>
+          <figure class="tile">
+            <button type="button" class="frame" data-full="img/mural/2026-tasting.jpg" style="--w:84%;--ar:1.0000">
+              <img src="img/mural/t/2026-tasting.jpg" width="520" height="520" alt="TAST[IN]G – World Food Experience poster" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="m-meta"><span lang="en">2026</span><span lang="pt">2026</span><span lang="es">2026</span></span><span class="m-title"><span lang="en">TAST<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G · World Food Experience</span><span lang="pt">TAST<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G · World Food Experience</span><span lang="es">TAST<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G · World Food Experience</span></span><span class="m-text"><span lang="en">Members cook and share traditional dishes from their countries of origin.</span><span lang="pt">Os membros cozinham e partilham pratos típicos dos seus países de origem.</span><span lang="es">Los miembros cocinan y comparten platos tradicionales de sus países de origen.</span></span></figcaption>
+          </figure>
+      </div>
+      <h3 class="yr"><span>2025</span></h3>
+      <div class="wall">
+          <figure class="tile">
+            <button type="button" class="frame" data-full="img/mural/2025-diversity.jpg" style="--w:84%;--ar:1.7771">
+              <img src="img/mural/t/2025-diversity.jpg" width="520" height="293" alt="World Day for Cultural Diversity poster, 21 May 2025, IDEGUI" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="m-meta"><span lang="en">21 May 2025 · IDEGUI</span><span lang="pt">21 mai 2025 · IDEGUI</span><span lang="es">21 may 2025 · IDEGUI</span></span><span class="m-title"><span lang="en">World Day for Cultural Diversity</span><span lang="pt">Dia Mundial da Diversidade Cultural</span><span lang="es">Día Mundial de la Diversidad Cultural</span></span><span class="m-text"><span lang="en">Country tables, food and stories at the Design Institute of Guimarães.</span><span lang="pt">Mesas de países, comida e histórias no Instituto de Design de Guimarães.</span><span lang="es">Mesas de países, comida e historias en el Instituto de Diseño de Guimarães.</span></span></figcaption>
+          </figure>
+          <figure class="tile">
+            <button type="button" class="frame" data-full="img/mural/2025-diversity-uk.jpg" style="--w:67.2%;--ar:0.8000">
+              <img src="img/mural/t/2025-diversity-uk.jpg" width="416" height="520" alt="Serving scones at the United Kingdom table" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="m-meta"><span lang="en">21 May 2025</span><span lang="pt">21 mai 2025</span><span lang="es">21 may 2025</span></span><span class="m-title"><span lang="en">World Day for Cultural Diversity</span><span lang="pt">Dia Mundial da Diversidade Cultural</span><span lang="es">Día Mundial de la Diversidad Cultural</span></span><span class="m-text"><span lang="en">Scones and tea at the United Kingdom table.</span><span lang="pt">Scones e chá na mesa do Reino Unido.</span><span lang="es">Scones y té en la mesa del Reino Unido.</span></span></figcaption>
+          </figure>
+          <figure class="tile">
+            <button type="button" class="frame" data-full="img/mural/2025-diversity-ng.jpg" style="--w:67.2%;--ar:0.8000">
+              <img src="img/mural/t/2025-diversity-ng.jpg" width="416" height="520" alt="Two members at the Nigeria table" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="m-meta"><span lang="en">21 May 2025</span><span lang="pt">21 mai 2025</span><span lang="es">21 may 2025</span></span><span class="m-title"><span lang="en">World Day for Cultural Diversity</span><span lang="pt">Dia Mundial da Diversidade Cultural</span><span lang="es">Día Mundial de la Diversidad Cultural</span></span><span class="m-text"><span lang="en">Representing Nigeria.</span><span lang="pt">A representar a Nigéria.</span><span lang="es">Representando a Nigeria.</span></span></figcaption>
+          </figure>
+          <figure class="tile">
+            <button type="button" class="frame" data-full="img/mural/2025-panel.jpg" style="--w:67.51%;--ar:0.8036">
+              <img src="img/mural/t/2025-panel.jpg" width="418" height="520" alt="Panel discussion in front of the Guimarães [IN]volve banner" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="m-meta"><span lang="en">15 Mar 2025</span><span lang="pt">15 mar 2025</span><span lang="es">15 mar 2025</span></span><span class="m-title"><span lang="en">International Day to Combat Islamophobia</span><span lang="pt">Dia Internacional de Combate à Islamofobia</span><span lang="es">Día Internacional para Combatir la Islamofobia</span></span><span class="m-text"><span lang="en">A panel conversation on dialogue and living together.</span><span lang="pt">Um painel de conversa sobre diálogo e convivência.</span><span lang="es">Un panel de conversación sobre diálogo y convivencia.</span></span></figcaption>
+          </figure>
+      </div>
+      <h3 class="yr"><span>2024</span></h3>
+      <div class="wall">
+          <figure class="tile">
+            <button type="button" class="frame" data-full="img/mural/2024-diwali.jpg" style="--w:84%;--ar:1.1929">
+              <img src="img/mural/t/2024-diwali.jpg" width="520" height="436" alt="Happy Diwali poster, 31 October 2024" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="m-meta"><span lang="en">31 Oct 2024 · Unique Indian Restaurant</span><span lang="pt">31 out 2024 · Unique Indian Restaurant</span><span lang="es">31 oct 2024 · Unique Indian Restaurant</span></span><span class="m-title"><span lang="en">Diwali</span><span lang="pt">Diwali</span><span lang="es">Diwali</span></span><span class="m-text"><span lang="en">Celebrating the Festival of Lights together.</span><span lang="pt">Celebrar juntos o Festival das Luzes.</span><span lang="es">Celebrando juntos el Festival de las Luces.</span></span></figcaption>
+          </figure>
+          <figure class="tile">
+            <button type="button" class="frame" data-full="img/mural/2024-brasil.jpg" style="--w:84%;--ar:1.0000">
+              <img src="img/mural/t/2024-brasil.jpg" width="520" height="520" alt="TAST[IN]G Brasil Edition poster, 30 June 2024" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="m-meta"><span lang="en">30 Jun 2024 · Casa da Memória</span><span lang="pt">30 jun 2024 · Casa da Memória</span><span lang="es">30 jun 2024 · Casa da Memória</span></span><span class="m-title"><span lang="en">TAST<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G · Brasil Edition</span><span lang="pt">TAST<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G · Edição Brasil</span><span lang="es">TAST<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G · Edición Brasil</span></span><span class="m-text"><span lang="en">The flavours of Brazil, shared at one table.</span><span lang="pt">Os sabores do Brasil, partilhados à mesma mesa.</span><span lang="es">Los sabores de Brasil, compartidos en una misma mesa.</span></span></figcaption>
+          </figure>
+          <figure class="tile">
+            <button type="button" class="frame" data-full="img/mural/2024-fasting.jpg" style="--w:84%;--ar:1.0000">
+              <img src="img/mural/t/2024-fasting.jpg" width="520" height="520" alt="FAST[IN]G from Suhoor to Iftar poster, 24 March 2024" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="m-meta"><span lang="en">24 Mar 2024</span><span lang="pt">24 mar 2024</span><span lang="es">24 mar 2024</span></span><span class="m-title"><span lang="en">FAST<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G · from Suhoor to Iftar</span><span lang="pt">FAST<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G · do Suhoor ao Iftar</span><span lang="es">FAST<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G · del Suhoor al Iftar</span></span><span class="m-text"><span lang="en">A day of Ramadan, from the pre-dawn meal to breaking the fast.</span><span lang="pt">Um dia de Ramadão, da refeição antes do amanhecer à quebra do jejum.</span><span lang="es">Un día de Ramadán, desde la comida antes del amanecer hasta la ruptura del ayuno.</span></span></figcaption>
+          </figure>
+          <figure class="tile">
+            <button type="button" class="frame" data-full="img/mural/2024-nowruz.jpg" style="--w:84%;--ar:1.0000">
+              <img src="img/mural/t/2024-nowruz.jpg" width="520" height="520" alt="Happy Nowruz poster, 22 March 2024" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="m-meta"><span lang="en">22 Mar 2024 · Ramada</span><span lang="pt">22 mar 2024 · Ramada</span><span lang="es">22 mar 2024 · Ramada</span></span><span class="m-title"><span lang="en">Nowruz</span><span lang="pt">Nowruz</span><span lang="es">Nowruz</span></span><span class="m-text"><span lang="en">Welcoming the Persian New Year.</span><span lang="pt">Celebrar o Ano Novo persa.</span><span lang="es">Celebrando el Año Nuevo persa.</span></span></figcaption>
+          </figure>
+      </div>
+      <h3 class="yr"><span>2023</span></h3>
+      <div class="wall">
+          <figure class="tile">
+            <button type="button" class="frame" data-full="img/mural/2023-migrants.jpg" style="--w:84%;--ar:1.0000">
+              <img src="img/mural/t/2023-migrants.jpg" width="520" height="520" alt="International Migrants Day poster, 18 December 2023" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="m-meta"><span lang="en">18 Dec 2023</span><span lang="pt">18 dez 2023</span><span lang="es">18 dic 2023</span></span><span class="m-title"><span lang="en"><span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>ternational Migrants Day</span><span lang="pt">Dia Internacional dos Migrantes</span><span lang="es">Día Internacional del Migrante</span></span><span class="m-text"><span lang="en">Celebrating everyone who has made Guimarães their home.</span><span lang="pt">Celebrar todos os que fizeram de Guimarães a sua casa.</span><span lang="es">Celebrando a todos los que han hecho de Guimarães su hogar.</span></span></figcaption>
+          </figure>
+          <figure class="tile">
+            <button type="button" class="frame" data-full="img/mural/2023-photo-city.jpg" style="--w:84%;--ar:1.0000">
+              <img src="img/mural/t/2023-photo-city.jpg" width="520" height="520" alt="PHOTOGRAPH[IN]G the City workshop poster, 1 December 2023" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="m-meta"><span lang="en">1 Dec 2023 · Arcada da Oliveira</span><span lang="pt">1 dez 2023 · Arcada da Oliveira</span><span lang="es">1 dic 2023 · Arcada da Oliveira</span></span><span class="m-title"><span lang="en">PHOTOGRAPH<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G the City</span><span lang="pt">PHOTOGRAPH<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G the City</span><span lang="es">PHOTOGRAPH<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G the City</span></span><span class="m-text"><span lang="en">Workshop: photographic tricks with the smartphone.</span><span lang="pt">Workshop: truques fotográficos com o smartphone.</span><span lang="es">Taller: trucos fotográficos con el smartphone.</span></span></figcaption>
+          </figure>
+          <figure class="tile">
+            <button type="button" class="frame" data-full="img/mural/2023-turkish.jpg" style="--w:84%;--ar:1.0000">
+              <img src="img/mural/t/2023-turkish.jpg" width="520" height="520" alt="TAST[IN]G Turkish Food poster, 19 November 2023" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="m-meta"><span lang="en">19 Nov 2023 · Casa da Memória</span><span lang="pt">19 nov 2023 · Casa da Memória</span><span lang="es">19 nov 2023 · Casa da Memória</span></span><span class="m-title"><span lang="en">TAST<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G · Turkish Food</span><span lang="pt">TAST<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G · Cozinha turca</span><span lang="es">TAST<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G · Cocina turca</span></span><span class="m-text"><span lang="en">Turkish dishes, cooked and shared by our members.</span><span lang="pt">Pratos turcos, cozinhados e partilhados pelos nossos membros.</span><span lang="es">Platos turcos, cocinados y compartidos por nuestros miembros.</span></span></figcaption>
+          </figure>
+          <figure class="tile">
+            <button type="button" class="frame" data-full="img/mural/2023-diwali.jpg" style="--w:84%;--ar:1.0000">
+              <img src="img/mural/t/2023-diwali.jpg" width="520" height="520" alt="Diwali Celebration poster, 12 November 2023" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="m-meta"><span lang="en">12 Nov 2023 · Ramada</span><span lang="pt">12 nov 2023 · Ramada</span><span lang="es">12 nov 2023 · Ramada</span></span><span class="m-title"><span lang="en">Diwali Celebration</span><span lang="pt">Celebração do Diwali</span><span lang="es">Celebración de Diwali</span></span><span class="m-text"><span lang="en">Our first Festival of Lights in Guimarães.</span><span lang="pt">O nosso primeiro Festival das Luzes em Guimarães.</span><span lang="es">Nuestro primer Festival de las Luces en Guimarães.</span></span></figcaption>
+          </figure>
+          <figure class="tile">
+            <button type="button" class="frame" data-full="img/mural/2023-pakistan.jpg" style="--w:84%;--ar:1.1929">
+              <img src="img/mural/t/2023-pakistan.jpg" width="520" height="436" alt="TAST[IN]G Pakistan Experience poster, 5 November 2023" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="m-meta"><span lang="en">5 Nov 2023 · Casa da Memória</span><span lang="pt">5 nov 2023 · Casa da Memória</span><span lang="es">5 nov 2023 · Casa da Memória</span></span><span class="m-title"><span lang="en">TAST<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G · Pakistan Experience</span><span lang="pt">TAST<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G · Pakistan Experience</span><span lang="es">TAST<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G · Pakistan Experience</span></span><span class="m-text"><span lang="en">Discovering Pakistan through its food.</span><span lang="pt">Descobrir o Paquistão através da comida.</span><span lang="es">Descubrir Pakistán a través de su comida.</span></span></figcaption>
+          </figure>
+          <figure class="tile">
+            <button type="button" class="frame" data-full="img/mural/2023-presentation-poster.jpg" style="--w:84%;--ar:1.0000">
+              <img src="img/mural/t/2023-presentation-poster.jpg" width="520" height="520" alt="Save the date poster: project presentation, 28 September 2023, IDEGUI" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="m-meta"><span lang="en">28 Sep 2023 · IDEGUI</span><span lang="pt">28 set 2023 · IDEGUI</span><span lang="es">28 sept 2023 · IDEGUI</span></span><span class="m-title"><span lang="en">Presenting Guimarães <span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>volve</span><span lang="pt">Apresentação da Guimarães <span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>volve</span><span lang="es">Presentación de Guimarães <span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>volve</span></span><span class="m-text"><span lang="en">Project presentation, with Município de Guimarães and CLAIM Guimarães as partners.</span><span lang="pt">Apresentação do projeto, com o Município de Guimarães e o CLAIM Guimarães como parceiros.</span><span lang="es">Presentación del proyecto, con el Município de Guimarães y el CLAIM Guimarães como socios.</span></span></figcaption>
+          </figure>
+          <figure class="tile">
+            <button type="button" class="frame" data-full="img/mural/2023-presentation.jpg" style="--w:84%;--ar:1.5007">
+              <img src="img/mural/t/2023-presentation.jpg" width="520" height="347" alt="The Guimarães [IN]volve team on stage at the presentation" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="m-meta"><span lang="en">Sep 2023</span><span lang="pt">set 2023</span><span lang="es">sept 2023</span></span><span class="m-title"><span lang="en">Presenting Guimarães <span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>volve</span><span lang="pt">Apresentação da Guimarães <span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>volve</span><span lang="es">Presentación de Guimarães <span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>volve</span></span><span class="m-text"><span lang="en">The team introduces the association to the city.</span><span lang="pt">A equipa apresenta a associação à cidade.</span><span lang="es">El equipo presenta la asociación a la ciudad.</span></span></figcaption>
+          </figure>
+          <figure class="tile">
+            <button type="button" class="frame" data-full="img/mural/2023-butts.jpg" style="--w:84%;--ar:1.0000">
+              <img src="img/mural/t/2023-butts.jpg" width="520" height="520" alt="Cigarette Butts [OUT] poster, 17 September" loading="lazy" decoding="async">
+            </button>
+            <figcaption><span class="m-meta"><span lang="en">17 Sep 2023 · with Laboratório da Paisagem</span><span lang="pt">17 set 2023 · com o Laboratório da Paisagem</span><span lang="es">17 sept 2023 · con el Laboratório da Paisagem</span></span><span class="m-title"><span lang="en">Cigarette Butts [OUT]</span><span lang="pt">Cigarette Butts [OUT]</span><span lang="es">Cigarette Butts [OUT]</span></span><span class="m-text"><span lang="en">An environmental action against cigarette-butt litter in the city.</span><span lang="pt">Uma ação ambiental contra as beatas deitadas ao chão na cidade.</span><span lang="es">Una acción ambiental contra las colillas tiradas en la ciudad.</span></span></figcaption>
+          </figure>
+      </div>
+      <div class="mural-foot">
+        <p><span lang="en">See what’s next on</span><span lang="pt">Acompanhe o que vem a seguir no</span><span lang="es">Sigue lo que viene en</span></p>
+        <a class="btn btn-line" href="https://www.facebook.com/guimaraesinvolve" target="_blank" rel="noopener">Facebook<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h8v8M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-line" href="https://www.instagram.com/guimaraesinvolve/" target="_blank" rel="noopener">Instagram<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h8v8M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
   </section>
+
+  <dialog class="lb" id="lb" aria-label="Image viewer">
+    <button type="button" class="lb-btn lb-x" data-lb="close" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <button type="button" class="lb-btn lb-prev" data-lb="prev" aria-label="Previous"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+    <button type="button" class="lb-btn lb-next" data-lb="next" aria-label="Next"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </dialog>
 
   <section class="cta">
     <div class="wrap split">
@@ -358,23 +528,39 @@
   setLang(q || saved || 'en');
   btns.forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-set')); }); });
   var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
-  var box = document.getElementById('fb-box'), loadBtn = document.getElementById('fb-load');
-  function loadFb() {
-    if (!box || box.querySelector('iframe')) return;
-    var w = Math.max(180, Math.min(500, Math.floor(box.clientWidth)));
-    var h = Math.floor(box.clientHeight) || 640;
-    var src = 'https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent('https://www.facebook.com/guimaraesinvolve') +
-      '&tabs=timeline&width=' + w + '&height=' + h + '&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false';
-    var f = document.createElement('iframe');
-    f.src = src; f.title = 'Guimarães [IN]volve — Facebook';
-    f.setAttribute('scrolling', 'no'); f.setAttribute('allowfullscreen', 'true');
-    f.setAttribute('allow', 'clipboard-write; encrypted-media; picture-in-picture; web-share');
-    box.innerHTML = ''; box.appendChild(f);
-    try { localStorage.setItem('involve-fb', '1'); } catch (e) {}
+  // mural lightbox
+  var frames = Array.prototype.slice.call(document.querySelectorAll('.frame[data-full]'));
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+  var cur = -1;
+  function show(i) {
+    cur = (i + frames.length) % frames.length;
+    var f = frames[cur], th = f.querySelector('img'), cap = f.parentNode.querySelector('figcaption');
+    lbImg.src = f.getAttribute('data-full'); lbImg.alt = th ? th.alt : '';
+    lbCap.innerHTML = cap ? cap.innerHTML : '';
+    [cur - 1, cur + 1].forEach(function (j) { var n = frames[(j + frames.length) % frames.length]; (new Image()).src = n.getAttribute('data-full'); });
   }
-  if (loadBtn) loadBtn.addEventListener('click', loadFb);
-  var fbOk = null; try { fbOk = localStorage.getItem('involve-fb'); } catch (e) {}
-  if (fbOk === '1') loadFb();
+  function closeLb() { if (lb.open) lb.close(); }
+  if (lb && lb.showModal) {
+    frames.forEach(function (f, i) {
+      f.addEventListener('click', function () { show(i); lb.showModal(); root.classList.add('lb-on'); });
+    });
+    lb.addEventListener('close', function () { root.classList.remove('lb-on'); if (frames[cur]) frames[cur].focus(); });
+    lb.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-lb]') : null;
+      if (b) { var a = b.getAttribute('data-lb'); if (a === 'close') closeLb(); else show(cur + (a === 'next' ? 1 : -1)); return; }
+      if (e.target === lb || e.target.tagName === 'FIGURE') closeLb();
+    });
+    lb.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') show(cur + 1);
+      else if (e.key === 'ArrowLeft') show(cur - 1);
+    });
+    var x0 = null;
+    lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, {passive: true});
+    lb.addEventListener('touchend', function (e) {
+      if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+    });
+  }
 })();
 </script>
 </body>
