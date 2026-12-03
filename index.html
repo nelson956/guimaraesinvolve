@@ -104,6 +104,28 @@
   .act p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
   .act p b{color:var(--ink)}
 
+  /* SPEAK UP */
+  .su{padding:96px 0 8px}
+  .su-card{position:relative;overflow:hidden;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;background:#1B1F3B;color:#fff;border-radius:28px;padding:54px 52px}
+  .su-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:#00B3A4}
+  .su-brand{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .su-logo{width:54px;height:auto;overflow:visible}
+  .su-brand b{display:block;font-weight:800;font-size:20px;letter-spacing:.03em;line-height:1}
+  .su-brand small{display:block;color:#7FD9D0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-top:5px}
+  .su-k{color:#FF8A8E}
+  .su-card h2{font-size:clamp(28px,3.2vw,40px);max-width:18em}
+  .su-card h2 strong{color:#00B3A4}
+  .su-card p{color:#C9CEE6;font-size:18px;margin:18px 0 30px;max-width:34em}
+  .btn-coral{background:#FF5A5F;color:#fff}
+  .btn-coral:hover{background:#F0444A}
+  .su-facts{display:grid;gap:0;margin:0 0 30px}
+  .su-facts div{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+  .su-facts div:first-child{padding-top:0}
+  .su-facts dt{font-weight:800;font-size:34px;line-height:1;color:#fff;letter-spacing:0;text-transform:none;margin:0}
+  .su-facts dd{color:#AEB4D3;font-size:15px;margin:6px 0 0}
+  .su-eu{height:56px;width:auto;background:#fff;border-radius:8px;padding:8px 10px;box-sizing:content-box}
+  .su-disc{color:var(--muted);font-size:12.5px;line-height:1.5;margin:16px 4px 0;max-width:70em}
+
   /* mural */
   .mural{padding:104px 0 96px}
   .mural .head{margin-bottom:8px}
@@ -181,6 +203,7 @@
     .hero-grid{grid-template-columns:1fr;gap:40px}
     .dots{max-width:220px;justify-self:start;order:-1}
     .wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px}
+    .su-card{grid-template-columns:1fr;padding:40px 30px;gap:30px}
     .grid{grid-template-columns:1fr 1fr}
     .split,.contact-box{grid-template-columns:1fr}
   }
@@ -194,6 +217,10 @@
     .panel,.box{padding:32px 26px}
     .dots{max-width:150px}
     .mural{padding:64px 0}
+    .su{padding:64px 0 0}
+    .su-card{padding:34px 24px;border-radius:22px}
+    .su-card p{font-size:16.5px}
+    .su-eu{height:46px}
     .yr{margin:44px 0 20px}
     .tile figcaption{padding-top:12px}
     .m-meta{font-size:10.5px;letter-spacing:.1em}
@@ -218,6 +245,7 @@
       <ul>
         <li><a href="#about"><span lang="en">About</span><span lang="pt">Quem somos</span><span lang="es">Quiénes somos</span></a></li>
         <li><a href="#activities"><span lang="en">Activities</span><span lang="pt">Atividades</span><span lang="es">Actividades</span></a></li>
+        <li><a href="#speakup">SPEAK UP</a></li>
         <li><a href="#mural">Mural</a></li>
         <li><a href="#join"><span lang="en">Join</span><span lang="pt">Ser membro</span><span lang="es">Hazte socio</span></a></li>
         <li><a href="#donate"><span lang="en">Donate</span><span lang="pt">Donativos</span><span lang="es">Donar</span></a></li>
@@ -305,6 +333,29 @@
     </div>
   </section>
 
+
+  <section class="su" id="speakup">
+    <div class="wrap">
+      <div class="su-card">
+        <div class="su-main">
+          <div class="su-brand"><svg class="su-logo" viewBox="0 0 600 480" aria-hidden="true"><path d="M170 360 H94 C58.654 360 30 331.346 30 296 V104 C30 68.654 58.654 40 94 40 H506 C541.346 40 570 68.654 570 104 V296 C570 331.346 541.346 360 506 360 H249 L150 450 Z" fill="none" stroke="#FF5A5F" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M170 200 H430" fill="none" stroke="#fff" stroke-width="12"/><path d="M300 118 V128 M300 138 V152" fill="none" stroke="#fff" stroke-width="8"/><circle cx="300" cy="100" r="18" fill="#fff"/><circle cx="170" cy="200" r="42" fill="#00B3A4"/><circle cx="300" cy="200" r="42" fill="#FF5A5F"/><circle cx="430" cy="200" r="42" fill="#fff"/></svg><div><b>SPEAK UP</b><small>Erasmus+ · 2026–2028</small></div></div>
+          <div class="kicker su-k"><span lang="en">European project</span><span lang="pt">Projeto europeu</span><span lang="es">Proyecto europeo</span></div>
+          <h2><span lang="en">AI-driven youth participation for a <strong>sustainable future</strong></span><span lang="pt">Participação jovem impulsionada pela IA para um <strong>futuro sustentável</strong></span><span lang="es">Participación juvenil impulsada por la IA para un <strong>futuro sostenible</strong></span></h2>
+          <p><span lang="en">We coordinate SPEAK UP, an Erasmus+ youth partnership with organisations from Türkiye, North Macedonia and Latvia. Together we help youth workers and young people use artificial intelligence critically, ethically and inclusively.</span><span lang="pt">Coordenamos o SPEAK UP, uma parceria Erasmus+ Juventude com organizações da Turquia, Macedónia do Norte e Letónia. Juntos, ajudamos técnicos de juventude e jovens a usar a inteligência artificial de forma crítica, ética e inclusiva.</span><span lang="es">Coordinamos SPEAK UP, una asociación Erasmus+ Juventud con organizaciones de Turquía, Macedonia del Norte y Letonia. Juntos ayudamos a técnicos de juventud y jóvenes a usar la inteligencia artificial de forma crítica, ética e inclusiva.</span></p>
+          <div class="actions"><a class="btn btn-coral" href="/speakup/"><span lang="en">Visit the project site</span><span lang="pt">Visitar o site do projeto</span><span lang="es">Visitar la web del proyecto</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        </div>
+        <div class="su-side">
+          <dl class="su-facts">
+            <div><dt>4</dt><dd><span lang="en">countries</span><span lang="pt">países</span><span lang="es">países</span></dd></div>
+            <div><dt>18</dt><dd><span lang="en">months · Sep 2026 – Feb 2028</span><span lang="pt">meses · set 2026 – fev 2028</span><span lang="es">meses · sept 2026 – feb 2028</span></dd></div>
+            <div><dt>240+</dt><dd><span lang="en">young people involved</span><span lang="pt">jovens envolvidos</span><span lang="es">jóvenes participantes</span></dd></div>
+          </dl>
+          <img class="su-eu" src="img/eu-funded-en.png" alt="Funded by the European Union" width="539" height="120" loading="lazy">
+        </div>
+      </div>
+      <p class="su-disc"><span lang="en">Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the Portuguese National Agency Erasmus+ Juventude/Desporto e Corpo Europeu de Solidariedade. Neither the European Union nor the granting authority can be held responsible for them.</span><span lang="pt">Financiado pela União Europeia. No entanto, os pontos de vista e as opiniões expressas são as do(s) autor(es) e não refletem necessariamente a posição da União Europeia ou da Agência Nacional Erasmus+ Juventude/Desporto e Corpo Europeu de Solidariedade. Nem a União Europeia nem a autoridade que concede a subvenção podem ser tidas como responsáveis por essas opiniões.</span><span lang="es">Financiado por la Unión Europea. No obstante, los puntos de vista y opiniones expresados son exclusivamente los del autor o autores y no reflejan necesariamente los de la Unión Europea ni los de la Agencia Nacional Erasmus+ Juventude/Desporto e Corpo Europeu de Solidariedade. Ni la Unión Europea ni la autoridad otorgante pueden ser consideradas responsables de ellos.</span> · 2026-1-PT02-KA210-YOU-000461818</p>
+    </div>
+  </section>
 
   <section class="mural" id="mural">
     <div class="wrap">

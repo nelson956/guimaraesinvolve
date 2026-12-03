@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="480" viewBox="0 0 600 480">
+  <title>SPEAK UP project logo</title>
+  <desc>Vector reconstruction of the supplied original logo. Transparent background.</desc>
+  <path d="M170 360 H94 C58.654 360 30 331.346 30 296 V104 C30 68.654 58.654 40 94 40 H506 C541.346 40 570 68.654 570 104 V296 C570 331.346 541.346 360 506 360 H249 L150 450 Z" fill="none" stroke="#FF5A5F" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M170 200 H430" fill="none" stroke="#1B1F3B" stroke-width="12"/>
+  <path d="M300 118 V128 M300 138 V152" fill="none" stroke="#1B1F3B" stroke-width="8"/>
+  <circle cx="300" cy="100" r="18" fill="#1B1F3B"/>
+  <circle cx="170" cy="200" r="42" fill="#00B3A4"/>
+  <circle cx="300" cy="200" r="42" fill="#FF5A5F"/>
+  <circle cx="430" cy="200" r="42" fill="#1B1F3B"/>
+</svg>

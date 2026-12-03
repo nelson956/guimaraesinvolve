@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPEAK UP — AI-Driven Youth Participation for a Sustainable Future · Erasmus+</title>
+<meta name="description" content="SPEAK UP is an Erasmus+ youth partnership (2026–2028) between Portugal, Türkiye, North Macedonia and Latvia, helping youth workers and young people use AI critically, ethically and inclusively. Coordinated by Guimarães [IN]volve.">
+<meta property="og:title" content="SPEAK UP — AI-Driven Youth Participation for a Sustainable Future">
+<meta property="og:description" content="An Erasmus+ youth partnership between Portugal, Türkiye, North Macedonia and Latvia, coordinated by Guimarães [IN]volve.">
+<meta property="og:url" content="https://speakup.guimaraesinvolve.pt/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://speakup.guimaraesinvolve.pt/img/kickoff-viewpoint.jpg">
+<meta name="theme-color" content="#1B1F3B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'%3E%3Cpath d='M170 360H94C58 360 30 331 30 296V104C30 69 58 40 94 40H506C541 40 570 69 570 104V296C570 331 541 360 506 360H249L150 450Z' fill='none' stroke='%23FF5A5F' stroke-width='34' stroke-linejoin='round'/%3E%3Ccircle cx='170' cy='200' r='52' fill='%2300B3A4'/%3E%3Ccircle cx='300' cy='200' r='52' fill='%23FF5A5F'/%3E%3Ccircle cx='430' cy='200' r='52' fill='%231B1F3B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/800.css">
+<style>
+  :root{--ink:#1B1F3B;--ink-2:#2A2F55;--coral:#FF5A5F;--teal:#00B3A4;--teal-d:#008C80;--mist:#EEF2F8;--line:#DDE3EE;--muted:#4A5170;--bg:#fff;--max:1140px;
+    --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.1}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  [data-lang="en"] [lang="pt"],[data-lang="pt"] [lang="en"]{display:none!important}
+  .bk{font-weight:400;opacity:.75}
+
+  /* header */
+  .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+  .su-logo{width:46px;height:auto;color:var(--ink);overflow:visible}
+  .brand b{display:block;font-weight:800;font-size:18px;letter-spacing:.02em;line-height:1}
+  .brand small{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--teal-d);margin-top:4px}
+  .nav{display:flex;align-items:center;gap:26px}
+  .nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+  .nav a{text-decoration:none;font-weight:600;font-size:15px}
+  .nav a:hover{color:var(--teal-d)}
+  .lang{display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px}
+  .lang button{border:0;background:none;font:600 12.5px var(--font);letter-spacing:.06em;color:var(--muted);padding:6px 11px;border-radius:999px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:10px;font:600 16px var(--font);text-decoration:none;padding:13px 22px;border-radius:12px;border:1.5px solid transparent;transition:transform .15s,background .15s,color .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .arr{width:18px;height:18px}
+  .btn-coral{background:var(--coral);color:#fff}
+  .btn-coral:hover{background:#F0444A}
+  .btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+  .btn-ghost:hover{background:#fff;color:var(--ink)}
+  .btn-line{border-color:var(--ink);color:var(--ink)}
+  .btn-line:hover{background:var(--ink);color:#fff}
+
+  /* hero */
+  .hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--teal)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding:88px 24px 96px}
+  .pill{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--ink);font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:7px 14px}
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--coral);display:inline-block}
+  .hero h1{font-weight:800;font-size:clamp(38px,5.2vw,64px);margin:26px 0 22px}
+  .hero h1 em{font-style:normal;color:var(--teal)}
+  .lead{font-size:19.5px;color:#C9CEE6;max-width:34em;margin:0 0 34px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .rules{display:flex;gap:10px;margin:40px 0 0}
+  .rules span{width:44px;height:4px;border-radius:2px;background:var(--teal)}
+  .rules span+span{background:var(--coral)}
+  .hero-ph{position:relative}
+  .hero-ph img{border-radius:22px;aspect-ratio:4/5;object-fit:cover;width:100%;height:auto;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+  .hero-ph .tag{position:absolute;left:-22px;bottom:28px;background:#fff;color:var(--ink);border-radius:14px;padding:14px 18px;font-size:14px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+  .hero-ph .tag b{display:block;font-size:15px}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.14)}
+  .facts div{padding:26px 24px 30px;border-right:1px solid rgba(255,255,255,.14)}
+  .facts div:last-child{border-right:0}
+  .facts b{display:block;font-weight:800;font-size:32px;line-height:1;color:#fff}
+  .facts span{display:block;color:#AEB4D3;font-size:14.5px;margin-top:8px}
+
+  /* sections */
+  section{padding:96px 0}
+  .kicker{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-d);margin-bottom:16px}
+  h2{font-weight:800;font-size:clamp(30px,3.6vw,44px);max-width:22em}
+  .intro{font-size:19px;color:var(--muted);max-width:40em;margin:20px 0 0}
+  .tint{background:var(--mist)}
+
+  .goals{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+  .goal{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px}
+  .goal-code{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;color:#fff;background:var(--ink);border-radius:8px;padding:4px 9px}
+  .goal:nth-child(2) .goal-code{background:var(--teal-d)} .goal:nth-child(3) .goal-code{background:var(--coral)}
+  .goal h3{font-size:19px;margin:16px 0 10px}
+  .goal p{margin:0;color:var(--muted);font-size:15.5px}
+
+  /* activities */
+  .acts{list-style:none;margin:52px 0 0;padding:0}
+  .act{display:grid;grid-template-columns:84px 1fr;gap:28px}
+  .act-rail{position:relative;display:flex;justify-content:center}
+  .act-rail::after{content:"";position:absolute;top:58px;bottom:-6px;left:50%;width:2px;background:var(--line);transform:translateX(-50%)}
+  .act:last-child .act-rail::after{display:none}
+  .act-code{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;background:#fff;border:2px solid var(--line);color:var(--ink);position:relative;z-index:1}
+  .act-done .act-code{background:var(--teal);border-color:var(--teal);color:#fff}
+  .act-next .act-code{border-color:var(--coral);color:var(--coral)}
+  .act-ongoing .act-code{border-color:var(--ink)}
+  .act-body{padding:6px 0 48px}
+  .act-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:14px;color:var(--muted);font-weight:600}
+  .dot-sep{opacity:.5}
+  .chip{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;font-weight:800}
+  .chip-done{background:#D6F3F0;color:var(--teal-d)} .chip-next{background:#FFE3E4;color:#D9363C} .chip-plan{background:#fff;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)} .chip-ongoing{background:var(--ink);color:#fff}
+  .act h3{font-size:23px;margin:12px 0 8px}
+  .act p{margin:0;color:var(--muted);max-width:44em}
+  .act-lead{margin-top:10px;font-size:14.5px;color:var(--muted)}
+  .act-lead b{color:var(--ink)}
+
+  /* toolkit */
+  .tk{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;margin-top:48px}
+  .mods{display:grid;gap:14px}
+  .mod{display:flex;gap:20px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+  .mod-n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--mist);display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--ink)}
+  .mod h3{font-size:19px;margin:2px 0 6px}
+  .mod p{margin:0;color:var(--muted);font-size:15.5px}
+  .charter{background:var(--ink);color:#fff;border-radius:22px;padding:32px 30px;position:relative;overflow:hidden}
+  .charter::after{content:"";position:absolute;right:-70px;bottom:-70px;width:180px;height:180px;border-radius:50%;border:26px solid rgba(255,90,95,.18)}
+  .charter h3{font-size:22px;margin-bottom:16px}
+  .charter ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .charter li{position:relative;padding-left:26px;color:#D5D9EE;font-size:15.5px}
+  .charter li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--teal)}
+  .tk-note{margin:20px 0 0;color:var(--muted);font-size:15px}
+
+  /* kick-off */
+  .gal{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:280px 280px;gap:16px;margin-top:44px}
+  .ph{margin:0;position:relative;border-radius:18px;overflow:hidden;background:var(--mist)}
+  .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .ph:hover img{transform:scale(1.03)}
+  .ph figcaption{position:absolute;left:12px;bottom:12px;background:rgba(27,31,59,.82);color:#fff;font-size:13px;font-weight:600;border-radius:999px;padding:6px 12px;backdrop-filter:blur(6px)}
+  .ph1{grid-row:1/3} .ph2{grid-column:2/4;grid-row:1/3} .ph3{grid-column:4} .ph4{grid-column:4}
+
+  /* partners */
+  .partners{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+  .partner{border:1px solid var(--line);border-radius:18px;padding:26px 24px;background:#fff}
+  .p-logo{height:76px;display:flex;align-items:center;margin-bottom:18px}
+  .p-logo img{max-height:56px;width:auto;max-width:82%}
+  .partner:nth-child(2) .p-logo img{max-height:34px} .partner:nth-child(4) .p-logo img{max-height:40px}
+  .partner h3{font-size:18px;line-height:1.25}
+  .p-country{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-d);margin:8px 0 10px}
+  .partner p{margin:0;color:var(--muted);font-size:15px}
+
+  /* follow */
+  .follow{background:var(--ink);color:#fff;border-radius:26px;padding:52px 48px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .follow h2{color:#fff}
+  .follow p{color:#C9CEE6;margin:16px 0 0;font-size:18px}
+  .tags{margin-top:18px;color:var(--teal);font-weight:600;font-size:15px;word-spacing:6px}
+  .follow-links{display:grid;gap:12px}
+  .follow-links a{display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:18px 20px;text-decoration:none;font-weight:600}
+  .follow-links a:hover{background:rgba(255,255,255,.12)}
+  .follow-links small{display:block;color:#AEB4D3;font-weight:400;font-size:13px}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:48px 0 56px;background:#fff}
+  .eu-row{display:flex;flex-wrap:wrap;align-items:center;gap:28px 40px}
+  .eu-row .eu{height:64px;width:auto}
+  .logos{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px}
+  .logos img{height:36px;width:auto}
+  .logos .l-input{height:24px} .logos .l-bio{height:28px} .logos .l-eta{height:40px}
+  .disc{margin:28px 0 0;font-size:13px;color:var(--muted);max-width:60em}
+  .code{font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--muted);margin-top:20px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:20px;margin-top:22px;font-size:14px}
+  .foot-links a{font-weight:600;text-decoration:none;color:var(--ink)}
+  .foot-links a:hover{color:var(--teal-d)}
+
+  @media (max-width:980px){
+    .nav ul{display:none}
+    .hero-grid{grid-template-columns:1fr;padding:56px 24px 64px;gap:40px}
+    .hero-ph{max-width:420px}
+    .hero-ph .tag{left:12px}
+    .facts{grid-template-columns:1fr 1fr}
+    .facts div:nth-child(2){border-right:0}
+    .facts div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.14)}
+    .goals,.partners{grid-template-columns:1fr 1fr}
+    .tk{grid-template-columns:1fr}
+    .gal{grid-template-columns:1fr 1fr;grid-template-rows:240px 240px 240px}
+    .ph1{grid-row:1/3} .ph2{grid-column:2;grid-row:1/3} .ph3{grid-column:1;grid-row:3} .ph4{grid-column:2;grid-row:3}
+    .follow{grid-template-columns:1fr;padding:40px 30px}
+  }
+  @media (max-width:600px){
+    body{font-size:16px}
+    section{padding:64px 0}
+    .brand small{display:none}
+    .goals,.partners{grid-template-columns:1fr}
+    .act{grid-template-columns:52px 1fr;gap:16px}
+    .act-code{width:44px;height:44px;font-size:14px}
+    .act-rail::after{top:44px}
+    .act h3{font-size:20px}
+    .gal{grid-template-rows:200px 200px 160px}
+    .eu-row .eu{height:52px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.ph img{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="SPEAK UP"><svg class="su-logo" viewBox="0 0 600 480" aria-hidden="true"><path d="M170 360 H94 C58.654 360 30 331.346 30 296 V104 C30 68.654 58.654 40 94 40 H506 C541.346 40 570 68.654 570 104 V296 C570 331.346 541.346 360 506 360 H249 L150 450 Z" fill="none" stroke="#FF5A5F" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M170 200 H430" fill="none" stroke="currentColor" stroke-width="12"/><path d="M300 118 V128 M300 138 V152" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="300" cy="100" r="18" fill="currentColor"/><circle class="c1" cx="170" cy="200" r="42" fill="#00B3A4"/><circle class="c2" cx="300" cy="200" r="42" fill="#FF5A5F"/><circle class="c3" cx="430" cy="200" r="42" fill="currentColor"/></svg><span><b>SPEAK UP</b><small>SPEAK-AI · ERASMUS+</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="#about"><span lang="en">About</span><span lang="pt">Projeto</span></a></li>
+        <li><a href="#activities"><span lang="en">Activities</span><span lang="pt">Atividades</span></a></li>
+        <li><a href="#toolkit">Toolkit</a></li>
+        <li><a href="#partners"><span lang="en">Partners</span><span lang="pt">Parceiros</span></a></li>
+        <li><a href="#follow"><span lang="en">Follow</span><span lang="pt">Seguir</span></a></li>
+      </ul>
+      <div class="lang" role="group" aria-label="Language / Idioma">
+        <button type="button" data-set="en" aria-pressed="true">EN</button>
+        <button type="button" data-set="pt" aria-pressed="false">PT</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="SPEAK UP">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><i></i><span lang="en">Erasmus+ youth partnership · 2026–2028</span><span lang="pt">Parceria Erasmus+ Juventude · 2026–2028</span></span>
+        <h1><span lang="en">AI-driven youth participation for a <em>sustainable future</em>.</span><span lang="pt">Participação jovem impulsionada pela IA para um <em>futuro sustentável</em>.</span></h1>
+        <p class="lead"><span lang="en">SPEAK UP gives youth workers and young people the skills to use artificial intelligence critically, ethically and inclusively — to check what is true, to make their voices heard and to build their future.</span><span lang="pt">O SPEAK UP dá a técnicos de juventude e a jovens as competências para usar a inteligência artificial de forma crítica, ética e inclusiva — para verificar o que é verdade, fazer ouvir a sua voz e construir o seu futuro.</span></p>
+        <div class="actions">
+          <a class="btn btn-coral" href="#activities"><span lang="en">See the activities</span><span lang="pt">Ver as atividades</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/speak_ai4youth/" target="_blank" rel="noopener">Instagram<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h8v8M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="rules" aria-hidden="true"><span></span><span></span></div>
+      </div>
+      <div class="hero-ph">
+        <img src="img/kickoff-viewpoint.jpg" alt="SPEAK UP partners at a viewpoint over Guimarães" width="1050" height="1400">
+        <div class="tag"><b><span lang="en">Kick-off in Guimarães</span><span lang="pt">Arranque em Guimarães</span></b><span lang="en">16–19 October 2026</span><span lang="pt">16–19 outubro 2026</span></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="facts">
+        <div><b>4</b><span><span lang="en">countries: Portugal, Türkiye, North Macedonia, Latvia</span><span lang="pt">países: Portugal, Turquia, Macedónia do Norte, Letónia</span></span></div>
+        <div><b>18</b><span><span lang="en">months · Sep 2026 – Feb 2028</span><span lang="pt">meses · set 2026 – fev 2028</span></span></div>
+        <div><b>32</b><span><span lang="en">youth workers trained internationally</span><span lang="pt">técnicos de juventude em formação internacional</span></span></div>
+        <div><b>240+</b><span><span lang="en">young people involved</span><span lang="pt">jovens envolvidos</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="kicker"><span lang="en">About the project</span><span lang="pt">O projeto</span></div>
+      <h2><span lang="en">AI is changing how young people learn, take part and find work.</span><span lang="pt">A IA está a mudar a forma como os jovens aprendem, participam e procuram trabalho.</span></h2>
+      <p class="intro"><span lang="en">Misinformation, closed participation channels and fast-changing job markets hit young people with fewer opportunities hardest. SPEAK UP brings together four youth organisations to build shared, open methods that put AI to work for young people — never the other way round.</span><span lang="pt">A desinformação, a falta de canais de participação e um mercado de trabalho em mudança rápida afetam sobretudo os jovens com menos oportunidades. O SPEAK UP junta quatro organizações de juventude para criar métodos comuns e abertos que põem a IA ao serviço dos jovens — e nunca o contrário.</span></p>
+      <div class="goals">
+        <article class="goal">
+          <div class="goal-code">SO1</div>
+          <h3><span lang="en">Stronger youth work</span><span lang="pt">Trabalho jovem mais forte</span></h3>
+          <p><span lang="en">32 youth workers trained in three international activities, passing it on to 140+ colleagues.</span><span lang="pt">32 técnicos de juventude formados em três atividades internacionais, que passam o que aprenderam a mais de 140 colegas.</span></p>
+        </article>
+        <article class="goal">
+          <div class="goal-code">SO2</div>
+          <h3><span lang="en">Inclusive participation</span><span lang="pt">Participação inclusiva</span></h3>
+          <p><span lang="en">240+ young people involved — half with fewer opportunities — and 8 campaigns led by young people.</span><span lang="pt">Mais de 240 jovens envolvidos — metade com menos oportunidades — e 8 campanhas lideradas por jovens.</span></p>
+        </article>
+        <article class="goal">
+          <div class="goal-code">SO3</div>
+          <h3><span lang="en">Employability & initiative</span><span lang="pt">Empregabilidade e iniciativa</span></h3>
+          <p><span lang="en">40 youth portfolios (CV, skills map) and 8 youth teams pitching social-enterprise ideas.</span><span lang="pt">40 portefólios de jovens (CV, mapa de competências) e 8 equipas de jovens a apresentar ideias de empreendedorismo social.</span></p>
+        </article>
+        <article class="goal">
+          <div class="goal-code">SO4</div>
+          <h3><span lang="en">Ethical AI in practice</span><span lang="pt">IA ética na prática</span></h3>
+          <p><span lang="en">A shared Ethical AI Charter, applied in every activity: privacy, transparency, respect.</span><span lang="pt">Uma Carta de IA Ética comum, aplicada em todas as atividades: privacidade, transparência, respeito.</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint" id="activities">
+    <div class="wrap">
+      <div class="kicker"><span lang="en">Activities</span><span lang="pt">Atividades</span></div>
+      <h2><span lang="en">Five activities, four countries.</span><span lang="pt">Cinco atividades, quatro países.</span></h2>
+      <p class="intro"><span lang="en">Three international trainings build the toolkit; every partner then takes it home to local youth workers and young people.</span><span lang="pt">Três formações internacionais constroem o toolkit; depois, cada parceiro leva-o para os técnicos de juventude e os jovens do seu país.</span></p>
+      <ol class="acts">
+        <li class="act act-done">
+          <div class="act-rail"><span class="act-code">A1</span></div>
+          <div class="act-body">
+            <div class="act-meta"><span class="chip chip-done"><span lang="en">Done</span><span lang="pt">Concluída</span></span><span><span lang="en">16–19 Oct 2026</span><span lang="pt">16–19 out 2026</span></span><span class="dot-sep">·</span><span><span lang="en">Guimarães, Portugal</span><span lang="pt">Guimarães, Portugal</span></span></div>
+            <h3><span lang="en">Kick-off & digital transformation in youth work</span><span lang="pt">Arranque e transformação digital no trabalho jovem</span></h3>
+            <p><span lang="en">The four partners met to agree how we work together, our ethical AI principles and the roadmap for the project.</span><span lang="pt">Os quatro parceiros reuniram-se para acordar a forma de trabalho, os princípios de IA ética e o roteiro do projeto.</span></p>
+            <div class="act-lead"><span lang="en">Lead</span><span lang="pt">Liderança</span>: <b>Guimarães [IN]volve</b></div>
+          </div>
+        </li>
+        <li class="act act-next">
+          <div class="act-rail"><span class="act-code">A2</span></div>
+          <div class="act-body">
+            <div class="act-meta"><span class="chip chip-next"><span lang="en">Next</span><span lang="pt">A seguir</span></span><span><span lang="en">Winter 2026–27</span><span lang="pt">Inverno 2026–27</span></span><span class="dot-sep">·</span><span><span lang="en">Antalya, Türkiye</span><span lang="pt">Antália, Turquia</span></span></div>
+            <h3><span lang="en">AI & media literacy</span><span lang="pt">IA e literacia mediática</span></h3>
+            <p><span lang="en">A five-day training for 12 youth workers: spotting misinformation, checking sources and using AI safely in youth work.</span><span lang="pt">Formação de cinco dias para 12 técnicos de juventude: detetar desinformação, verificar fontes e usar IA com segurança no trabalho com jovens.</span></p>
+            <div class="act-lead"><span lang="en">Lead</span><span lang="pt">Liderança</span>: <b>INPUT</b></div>
+          </div>
+        </li>
+        <li class="act act-plan">
+          <div class="act-rail"><span class="act-code">A3</span></div>
+          <div class="act-body">
+            <div class="act-meta"><span class="chip chip-plan"><span lang="en">Planned</span><span lang="pt">Prevista</span></span><span><span lang="en">Spring 2027</span><span lang="pt">Primavera 2027</span></span><span class="dot-sep">·</span><span><span lang="en">Bitola, North Macedonia</span><span lang="pt">Bitola, Macedónia do Norte</span></span></div>
+            <h3><span lang="en">Civic engagement & digital activism</span><span lang="pt">Participação cívica e ativismo digital</span></h3>
+            <p><span lang="en">A five-day workshop on storytelling, evidence-based campaigns and real participation channels for young people.</span><span lang="pt">Workshop de cinco dias sobre storytelling, campanhas com base em factos e canais reais de participação para jovens.</span></p>
+            <div class="act-lead"><span lang="en">Lead</span><span lang="pt">Liderança</span>: <b>ETA</b></div>
+          </div>
+        </li>
+        <li class="act act-plan">
+          <div class="act-rail"><span class="act-code">A4</span></div>
+          <div class="act-body">
+            <div class="act-meta"><span class="chip chip-plan"><span lang="en">Planned</span><span lang="pt">Prevista</span></span><span><span lang="en">Summer 2027</span><span lang="pt">Verão 2027</span></span><span class="dot-sep">·</span><span><span lang="en">Latvia</span><span lang="pt">Letónia</span></span></div>
+            <h3><span lang="en">Employability & social entrepreneurship</span><span lang="pt">Empregabilidade e empreendedorismo social</span></h3>
+            <p><span lang="en">A five-day training on career guidance, mentoring and turning community ideas into social enterprises.</span><span lang="pt">Formação de cinco dias sobre orientação profissional, mentoria e transformar ideias da comunidade em empreendedorismo social.</span></p>
+            <div class="act-lead"><span lang="en">Lead</span><span lang="pt">Liderança</span>: <b>Bioville</b></div>
+          </div>
+        </li>
+        <li class="act act-ongoing">
+          <div class="act-rail"><span class="act-code">A5</span></div>
+          <div class="act-body">
+            <div class="act-meta"><span class="chip chip-ongoing"><span lang="en">Ongoing</span><span lang="pt">Em curso</span></span><span><span lang="en">Sep 2026 – Feb 2028</span><span lang="pt">set 2026 – fev 2028</span></span><span class="dot-sep">·</span><span><span lang="en">All four countries</span><span lang="pt">Nos quatro países</span></span></div>
+            <h3><span lang="en">Local delivery & sharing results</span><span lang="pt">Ação local e partilha de resultados</span></h3>
+            <p><span lang="en">In each country: training for local youth workers, a workshop with young people and a public event — plus an international webinar.</span><span lang="pt">Em cada país: formação para técnicos de juventude locais, um workshop com jovens e uma sessão pública — e ainda um webinar internacional.</span></p>
+            <div class="act-lead"><span lang="en">Lead</span><span lang="pt">Liderança</span>: <b><span lang="en">All partners</span><span lang="pt">Todos os parceiros</span></b></div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="toolkit">
+    <div class="wrap">
+      <div class="kicker"><span lang="en">What we are building</span><span lang="pt">O que estamos a construir</span></div>
+      <h2><span lang="en">An open toolkit for youth work in the age of AI.</span><span lang="pt">Um toolkit aberto para o trabalho jovem na era da IA.</span></h2>
+      <div class="tk">
+        <div>
+          <div class="mods">
+          <div class="mod"><span class="mod-n">1</span><div><h3><span lang="en">Media Literacy & Responsible AI</span><span lang="pt">Literacia Mediática e IA Responsável</span></h3><p><span lang="en">Session plans, cases and exercises to check claims and use AI safely.</span><span lang="pt">Planos de sessão, casos e exercícios para verificar informação e usar IA com segurança.</span></p></div></div>
+          <div class="mod"><span class="mod-n">2</span><div><h3><span lang="en">Civic Engagement & Digital Activism</span><span lang="pt">Participação Cívica e Ativismo Digital</span></h3><p><span lang="en">Storytelling tools, campaign templates and moderation guidance.</span><span lang="pt">Ferramentas de storytelling, modelos de campanha e orientações de moderação.</span></p></div></div>
+          <div class="mod"><span class="mod-n">3</span><div><h3><span lang="en">Employability & Social Entrepreneurship</span><span lang="pt">Empregabilidade e Empreendedorismo Social</span></h3><p><span lang="en">CV, interview, skills-map and portfolio templates, plus mentoring tools.</span><span lang="pt">Modelos de CV, entrevista, mapa de competências e portefólio, e ferramentas de mentoria.</span></p></div></div>
+          </div>
+          <p class="tk-note"><span lang="en">All materials will be free and openly licensed, and published here as each module is completed.</span><span lang="pt">Todos os materiais serão gratuitos e de licença aberta, e publicados aqui à medida que cada módulo ficar concluído.</span></p>
+        </div>
+        <div class="charter">
+          <h3><span lang="en">Our Ethical AI Charter</span><span lang="pt">A nossa Carta de IA Ética</span></h3>
+          <ul>
+            <li><span lang="en">People stay responsible for decisions and final content.</span><span lang="pt">As pessoas são responsáveis pelas decisões e pelo conteúdo final.</span></li>
+            <li><span lang="en">Every claim and source gets a human check.</span><span lang="pt">Cada afirmação e cada fonte são verificadas por uma pessoa.</span></li>
+            <li><span lang="en">No personal data in AI prompts — only fictional or anonymised examples.</span><span lang="pt">Nada de dados pessoais nos prompts — só exemplos fictícios ou anonimizados.</span></li>
+            <li><span lang="en">We say when and how AI helped create something.</span><span lang="pt">Dizemos quando e como a IA ajudou a criar alguma coisa.</span></li>
+            <li><span lang="en">We watch for bias and stop discriminatory or harmful content.</span><span lang="pt">Estamos atentos a enviesamentos e travamos conteúdos discriminatórios ou nocivos.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint" id="kickoff">
+    <div class="wrap">
+      <div class="kicker"><span lang="en">Activity 1 · Guimarães</span><span lang="pt">Atividade 1 · Guimarães</span></div>
+      <h2><span lang="en">It started in Guimarães.</span><span lang="pt">Tudo começou em Guimarães.</span></h2>
+      <p class="intro"><span lang="en">From 16 to 19 October 2026, partners from Portugal, Türkiye, North Macedonia and Latvia met in Guimarães for the kick-off meeting and a first workshop on AI in youth work.</span><span lang="pt">De 16 a 19 de outubro de 2026, parceiros de Portugal, Turquia, Macedónia do Norte e Letónia reuniram-se em Guimarães para a reunião de arranque e um primeiro workshop sobre IA no trabalho jovem.</span></p>
+      <div class="gal">
+        <figure class="ph ph1"><img src="img/kickoff-viewpoint.jpg" alt="SPEAK UP partners at a viewpoint over Guimarães" width="1050" height="1400" loading="lazy" decoding="async"><figcaption><span lang="en">Partners at a viewpoint over Guimarães</span><span lang="pt">Parceiros num miradouro sobre Guimarães</span></figcaption></figure>
+        <figure class="ph ph2"><img src="img/kickoff-dinner.jpg" alt="SPEAK UP partners at dinner in the historic centre of Guimarães" width="1200" height="1200" loading="lazy" decoding="async"><figcaption><span lang="en">Dinner in the historic centre</span><span lang="pt">Jantar no centro histórico</span></figcaption></figure>
+        <figure class="ph ph3"><img src="img/kickoff-lunch.jpg" alt="SPEAK UP partners sharing a meal outdoors" width="1400" height="1050" loading="lazy" decoding="async"><figcaption><span lang="en">Lunch together during the kick-off</span><span lang="pt">Almoço em conjunto durante o arranque</span></figcaption></figure>
+        <figure class="ph ph4"><img src="img/kickoff-table.jpg" alt="Partners around a table during the kick-off" width="1050" height="1400" loading="lazy" decoding="async"><figcaption><span lang="en">Around the table</span><span lang="pt">À volta da mesa</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="partners">
+    <div class="wrap">
+      <div class="kicker"><span lang="en">Partnership</span><span lang="pt">Parceria</span></div>
+      <h2><span lang="en">Four organisations, one shared method.</span><span lang="pt">Quatro organizações, um método comum.</span></h2>
+      <div class="partners">
+        <article class="partner">
+          <div class="p-logo"><img src="img/logo-involve.png" alt="Guimarães [IN]volve logo" width="305" height="120" loading="lazy"></div>
+          <h3>Guimarães <span class="bk">[</span>IN<span class="bk">]</span>volve</h3>
+          <div class="p-country"><span lang="en">Portugal · Coordinator</span><span lang="pt">Portugal · Coordenador</span></div>
+          <p><span lang="en">Project coordination, quality and local delivery (A1, A5).</span><span lang="pt">Coordenação, qualidade e ação local (A1, A5).</span></p>
+        </article>
+        <article class="partner">
+          <div class="p-logo"><img src="img/logo-input.png" alt="INPUT logo" width="498" height="90" loading="lazy"></div>
+          <h3>INPUT</h3>
+          <div class="p-country"><span lang="en">Türkiye</span><span lang="pt">Turquia</span></div>
+          <p><span lang="en">Leads AI & media literacy (A2), Antalya.</span><span lang="pt">Lidera IA e literacia mediática (A2), em Antália.</span></p>
+        </article>
+        <article class="partner">
+          <div class="p-logo"><img src="img/logo-eta.png" alt="Education and Training Academy (ETA) logo" width="195" height="160" loading="lazy"></div>
+          <h3>Education and Training Academy (ETA)</h3>
+          <div class="p-country"><span lang="en">North Macedonia</span><span lang="pt">Macedónia do Norte</span></div>
+          <p><span lang="en">Leads civic engagement & digital activism (A3), Bitola.</span><span lang="pt">Lidera participação cívica e ativismo digital (A3), em Bitola.</span></p>
+        </article>
+        <article class="partner">
+          <div class="p-logo"><img src="img/logo-bioville.png" alt="Bioville logo" width="325" height="90" loading="lazy"></div>
+          <h3>Bioville</h3>
+          <div class="p-country"><span lang="en">Latvia</span><span lang="pt">Letónia</span></div>
+          <p><span lang="en">Leads employability & social entrepreneurship (A4).</span><span lang="pt">Lidera empregabilidade e empreendedorismo social (A4).</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="follow" style="padding-top:0">
+    <div class="wrap">
+      <div class="follow">
+        <div>
+          <div class="kicker" style="color:var(--teal)"><span lang="en">Follow the project</span><span lang="pt">Acompanhe o projeto</span></div>
+          <h2><span lang="en">Together for youth.</span><span lang="pt">Juntos pelos jovens.</span></h2>
+          <p><span lang="en">News, calls for participants and results from every activity.</span><span lang="pt">Novidades, convocatórias para participantes e resultados de cada atividade.</span></p>
+          <div class="tags">#SPEAKAI4YOUTH #SPEAKUP4youth #ErasmusPlus</div>
+        </div>
+        <div class="follow-links">
+          <a href="https://www.instagram.com/speak_ai4youth/" target="_blank" rel="noopener"><span>@speak_ai4youth<small><span lang="en">Project Instagram</span><span lang="pt">Instagram do projeto</span></small></span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h8v8M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="https://www.instagram.com/guimaraesinvolve/" target="_blank" rel="noopener"><span>@guimaraesinvolve<small><span lang="en">Coordinator’s Instagram</span><span lang="pt">Instagram do coordenador</span></small></span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h8v8M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="mailto:info@guimaraesinvolve.pt"><span>info@guimaraesinvolve.pt<small><span lang="en">Questions and partnerships</span><span lang="pt">Dúvidas e parcerias</span></small></span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h8v8M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="eu-row">
+      <img class="eu" src="img/eu-funded-en.png" alt="Funded by the European Union" width="539" height="120">
+      <div class="logos">
+        <img src="img/logo-involve.png" alt="Guimarães [IN]volve" width="305" height="120" loading="lazy">
+        <img class="l-input" src="img/logo-input.png" alt="INPUT" width="498" height="90" loading="lazy">
+        <img class="l-eta" src="img/logo-eta.png" alt="Education and Training Academy" width="195" height="160" loading="lazy">
+        <img class="l-bio" src="img/logo-bioville.png" alt="Bioville" width="325" height="90" loading="lazy">
+      </div>
+    </div>
+    <div class="code"><span lang="en">Project</span><span lang="pt">Projeto</span> 2026-1-PT02-KA210-YOU-000461818 · <span lang="en">SPEAK UP: AI-Driven Youth Participation for a Sustainable Future</span><span lang="pt">SPEAK UP: Participação Jovem Impulsionada pela IA para um Futuro Sustentável</span></div>
+    <p class="disc"><span lang="en">Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the Portuguese National Agency Erasmus+ Juventude/Desporto e Corpo Europeu de Solidariedade. Neither the European Union nor the granting authority can be held responsible for them.</span><span lang="pt">Financiado pela União Europeia. No entanto, os pontos de vista e as opiniões expressas são as do(s) autor(es) e não refletem necessariamente a posição da União Europeia ou da Agência Nacional Erasmus+ Juventude/Desporto e Corpo Europeu de Solidariedade. Nem a União Europeia nem a autoridade que concede a subvenção podem ser tidas como responsáveis por essas opiniões.</span></p>
+    <div class="foot-links">
+      <a href="https://guimaraesinvolve.pt/"><span lang="en">Coordinated by Guimarães [IN]volve</span><span lang="pt">Coordenado pela Guimarães [IN]volve</span> →</a>
+      <a href="https://www.instagram.com/speak_ai4youth/" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:info@guimaraesinvolve.pt">info@guimaraesinvolve.pt</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, btns = document.querySelectorAll('.lang button');
+  function setLang(l) {
+    if (l !== 'pt') l = 'en';
+    root.setAttribute('data-lang', l); root.setAttribute('lang', l === 'pt' ? 'pt-PT' : 'en');
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === l)); });
+    try { localStorage.setItem('speakup-lang', l); } catch (e) {}
+  }
+  var q = null, s = null;
+  try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  try { s = localStorage.getItem('speakup-lang'); } catch (e) {}
+  if (!q && !s) { var n = (navigator.language || '').toLowerCase(); if (n.indexOf('pt') === 0) s = 'pt'; }
+  setLang(q || s || 'en');
+  btns.forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-set')); }); });
+})();
+</script>
+</body>
+</html>
