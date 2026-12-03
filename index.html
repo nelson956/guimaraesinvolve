@@ -73,8 +73,8 @@
   .actions{display:flex;flex-wrap:wrap;gap:12px}
   .dots{width:100%;max-width:380px;justify-self:center}
   .dots svg{width:100%;height:auto;overflow:visible}
-  .dots circle{fill:var(--navy);transform-box:fill-box;transform-origin:center;animation:breathe 6s ease-in-out infinite}
-  .dots .d2{animation-delay:-1.5s} .dots .d3{animation-delay:-3s} .dots .d4{animation-delay:-4.5s}
+  .dots circle,.fb-ph circle{fill:var(--navy);transform-box:fill-box;transform-origin:center;animation:breathe 6s ease-in-out infinite}
+  .dots .d2,.fb-ph .d2{animation-delay:-1.5s} .dots .d3,.fb-ph .d3{animation-delay:-3s} .dots .d4,.fb-ph .d4{animation-delay:-4.5s}
   @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(.86)}}
 
   /* about band */
@@ -104,6 +104,17 @@
   .act p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
   .act p b{color:var(--ink)}
 
+  /* facebook feed */
+  .feed{padding:96px 0}
+  .feed-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+  .feed-grid > div > p{color:var(--muted);font-size:18px;margin:16px 0 28px;max-width:26em}
+  .fb-box{width:100%;max-width:500px;height:640px;justify-self:center;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--tint)}
+  .fb-box iframe{display:block;border:0;width:100%;height:100%}
+  .fb-ph{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:40px}
+  .fb-ph svg{width:96px;height:96px;overflow:visible}
+  .fb-ph strong{font-size:20px;font-weight:600;max-width:16em}
+  .fb-ph small{color:var(--muted);font-size:13px;max-width:26em}
+
   /* join + donate */
   .cta{padding:96px 0 40px}
   .split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -117,12 +128,12 @@
 
   /* follow + contact */
   .info{padding:56px 0 96px}
-  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .contact-box{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .contact-box > div > p{color:var(--muted);font-size:18px;margin:14px 0 0}
   .box{border:1px solid var(--line);border-radius:24px;padding:40px 42px}
   .box h2{font-size:clamp(28px,3vw,36px)}
-  .social{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-  .social .btn{padding:12px 18px}
-  dl{margin:24px 0 0;display:grid;gap:20px}
+  .social{display:flex;flex-wrap:wrap;gap:12px}
+  dl{margin:0;display:grid;gap:20px}
   dt{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
   dd{margin:0;font-size:19px}
   dd a{font-weight:600;text-decoration:none}
@@ -140,8 +151,10 @@
     .hero{padding:48px 0 60px}
     .hero-grid{grid-template-columns:1fr;gap:40px}
     .dots{max-width:220px;justify-self:start;order:-1}
+    .feed-grid{grid-template-columns:1fr;gap:32px}
+    .fb-box{justify-self:start}
     .grid{grid-template-columns:1fr 1fr}
-    .split,.info-grid{grid-template-columns:1fr}
+    .split,.contact-box{grid-template-columns:1fr}
   }
   @media (max-width:620px){
     body{font-size:16px}
@@ -152,8 +165,10 @@
     .cta{padding:64px 0 24px}
     .panel,.box{padding:32px 26px}
     .dots{max-width:150px}
+    .feed{padding:64px 0}
+    .fb-box{height:560px}
   }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dots circle{animation:none}.btn{transition:none}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dots circle,.fb-ph circle{animation:none}.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -165,6 +180,7 @@
       <ul>
         <li><a href="#about"><span lang="en">About</span><span lang="pt">Quem somos</span><span lang="es">Quiénes somos</span></a></li>
         <li><a href="#activities"><span lang="en">Activities</span><span lang="pt">Atividades</span><span lang="es">Actividades</span></a></li>
+        <li><a href="#photos"><span lang="en">Photos</span><span lang="pt">Fotos</span><span lang="es">Fotos</span></a></li>
         <li><a href="#join"><span lang="en">Join</span><span lang="pt">Ser membro</span><span lang="es">Hazte socio</span></a></li>
         <li><a href="#donate"><span lang="en">Donate</span><span lang="pt">Donativos</span><span lang="es">Donar</span></a></li>
         <li><a href="#contact"><span lang="en">Contact</span><span lang="pt">Contacto</span><span lang="es">Contacto</span></a></li>
@@ -251,6 +267,29 @@
     </div>
   </section>
 
+
+  <section class="feed" id="photos">
+    <div class="wrap feed-grid">
+      <div>
+        <div class="kicker"><span lang="en">In pictures</span><span lang="pt">Em imagens</span><span lang="es">En imágenes</span></div>
+        <h2><span lang="en">Follow our <strong>activities</strong></span><span lang="pt">Acompanhe as nossas <strong>atividades</strong></span><span lang="es">Sigue nuestras <strong>actividades</strong></span></h2>
+        <p><span lang="en">Photos and news from every activity, straight from our Facebook page.</span><span lang="pt">Fotos e novidades de cada atividade, diretamente da nossa página de Facebook.</span><span lang="es">Fotos y novedades de cada actividad, directamente desde nuestra página de Facebook.</span></p>
+        <div class="social">
+          <a class="btn btn-line" href="https://www.facebook.com/guimaraesinvolve" target="_blank" rel="noopener">Facebook<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h8v8M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-line" href="https://www.instagram.com/guimaraesinvolve/" target="_blank" rel="noopener">Instagram<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h8v8M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="fb-box" id="fb-box">
+        <div class="fb-ph">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="d1" cx="50" cy="19" r="15"/><circle class="d2" cx="19" cy="50" r="15"/><circle class="d3" cx="81" cy="50" r="15"/><circle class="d4" cx="50" cy="81" r="15"/></svg>
+          <strong><span lang="en">See our latest posts and photos</span><span lang="pt">Veja as nossas últimas publicações e fotos</span><span lang="es">Mira nuestras últimas publicaciones y fotos</span></strong>
+          <button type="button" class="btn btn-navy" id="fb-load"><span lang="en">Show Facebook posts</span><span lang="pt">Mostrar publicações do Facebook</span><span lang="es">Mostrar publicaciones de Facebook</span></button>
+          <small><span lang="en">This loads content from Facebook (Meta), which may use cookies.</span><span lang="pt">Isto carrega conteúdo do Facebook (Meta), que pode usar cookies.</span><span lang="es">Esto carga contenido de Facebook (Meta), que puede usar cookies.</span></small>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="cta">
     <div class="wrap split">
       <div class="panel p-join" id="join">
@@ -272,19 +311,14 @@
     </div>
   </section>
 
-  <section class="info">
-    <div class="wrap info-grid">
-      <div class="box">
-        <div class="kicker"><span lang="en">Follow us</span><span lang="pt">Siga-nos</span><span lang="es">Síguenos</span></div>
-        <h2><span lang="en">See what we’re up to</span><span lang="pt">Veja o que andamos a fazer</span><span lang="es">Mira lo que estamos haciendo</span></h2>
-        <div class="social">
-          <a class="btn btn-line" href="https://www.instagram.com/guimaraesinvolve/" target="_blank" rel="noopener">Instagram · @guimaraesinvolve<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h8v8M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="btn btn-line" href="https://www.facebook.com/guimaraesinvolve" target="_blank" rel="noopener">Facebook<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h8v8M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <section class="info" id="contact">
+    <div class="wrap">
+      <div class="box contact-box">
+        <div>
+          <div class="kicker"><span lang="en">Contact</span><span lang="pt">Contacto</span><span lang="es">Contacto</span></div>
+          <h2><span lang="en">Get in touch</span><span lang="pt">Fale connosco</span><span lang="es">Contáctanos</span></h2>
+          <p><span lang="en">Questions, ideas or want to help? Write to us.</span><span lang="pt">Dúvidas, ideias ou vontade de ajudar? Escreva-nos.</span><span lang="es">¿Preguntas, ideas o ganas de ayudar? Escríbenos.</span></p>
         </div>
-      </div>
-      <div class="box" id="contact">
-        <div class="kicker"><span lang="en">Contact</span><span lang="pt">Contacto</span><span lang="es">Contacto</span></div>
-        <h2><span lang="en">Get in touch</span><span lang="pt">Fale connosco</span><span lang="es">Contáctanos</span></h2>
         <dl>
           <div><dt>Email</dt><dd><a href="mailto:info@guimaraesinvolve.pt">info@guimaraesinvolve.pt</a></dd></div>
           <div><dt><span lang="en">Registered office</span><span lang="pt">Sede</span><span lang="es">Sede social</span></dt><dd><address>Rua de S. Cipriano, 341, Tabuadelo<br>4835-461 Guimarães, Portugal</address></dd></div>
@@ -325,6 +359,23 @@
   setLang(q || saved || 'en');
   btns.forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-set')); }); });
   var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
+  var box = document.getElementById('fb-box'), loadBtn = document.getElementById('fb-load');
+  function loadFb() {
+    if (!box || box.querySelector('iframe')) return;
+    var w = Math.max(180, Math.min(500, Math.floor(box.clientWidth)));
+    var h = Math.floor(box.clientHeight) || 640;
+    var src = 'https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent('https://www.facebook.com/guimaraesinvolve') +
+      '&tabs=timeline&width=' + w + '&height=' + h + '&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false';
+    var f = document.createElement('iframe');
+    f.src = src; f.title = 'Guimarães [IN]volve — Facebook';
+    f.setAttribute('scrolling', 'no'); f.setAttribute('allowfullscreen', 'true');
+    f.setAttribute('allow', 'clipboard-write; encrypted-media; picture-in-picture; web-share');
+    box.innerHTML = ''; box.appendChild(f);
+    try { localStorage.setItem('involve-fb', '1'); } catch (e) {}
+  }
+  if (loadBtn) loadBtn.addEventListener('click', loadFb);
+  var fbOk = null; try { fbOk = localStorage.getItem('involve-fb'); } catch (e) {}
+  if (fbOk === '1') loadFb();
 })();
 </script>
 </body>
