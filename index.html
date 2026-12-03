@@ -3,280 +3,327 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guimarães [IN]volve — Migrant community association in Guimarães</title>
-<meta name="description" content="Guimarães [IN]volve is an association that supports the migrant community living in Guimarães and brings people of every background together. Associação de apoio à comunidade migrante em Guimarães.">
+<title>Guimarães [IN]volve — Community association for migrants in Guimarães</title>
+<meta name="description" content="Guimarães [IN]volve is a non-profit association in Guimarães, Portugal, promoting the integration of immigrants and refugees through language, culture and community: SPEAK[IN]G, READ[IN]G, TALK[IN]G, WALK[IN]G, TAST[IN]G and TRAVEL[IN]G.">
 <meta property="og:title" content="Guimarães [IN]volve">
-<meta property="og:description" content="Supporting the migrant community living in Guimarães. Apoio à comunidade migrante em Guimarães.">
+<meta property="og:description" content="Making Guimarães home, together. Language, culture and community for migrants and locals in Guimarães.">
 <meta property="og:url" content="https://guimaraesinvolve.pt/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0F5C5A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F5C5A'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%23fff'%3E%3Ctspan fill='%23F0A04B'%3E%5B%3C/tspan%3EIN%3Ctspan fill='%23F0A04B'%3E%5D%3C/tspan%3E%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<meta property="og:image" content="https://guimaraesinvolve.pt/logo.png">
+<meta property="og:image:width" content="360">
+<meta property="og:image:height" content="142">
+<meta name="theme-color" content="#002855">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23002855'%3E%3Ccircle cx='50' cy='19' r='15'/%3E%3Ccircle cx='19' cy='50' r='15'/%3E%3Ccircle cx='81' cy='50' r='15'/%3E%3Ccircle cx='50' cy='81' r='15'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/800.css">
 <style>
   :root{
-    --bg:#FBF7F1; --surface:#FFFFFF; --ink:#1E2A2F; --muted:#56656B;
-    --teal:#0F5C5A; --teal-dark:#0A4341; --teal-soft:#E3EFEC;
-    --saffron:#E8912D; --saffron-soft:#FBEBD6; --line:#E7DFD3;
-    --radius:18px; --max:1080px;
-    --serif:'Fraunces', Georgia, 'Times New Roman', serif;
-    --sans:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --navy:#002855; --navy-900:#001B3B; --navy-700:#0A3A73; --navy-50:#EEF2F8;
+    --ink:#0E0F11; --muted:#4B5563; --line:#E2E7EF; --bg:#FFFFFF; --tint:#F4F6FA;
+    --max:1120px; --r:20px;
+    --font:'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:var(--teal)}
-  img{max-width:100%}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:var(--navy)}
+  img{max-width:100%;display:block}
+  b,strong{font-weight:600}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .nb{white-space:nowrap}
 
-  /* language switching: hide the other language */
-  [data-lang="en"] [lang="pt"], [data-lang="pt"] [lang="en"]{display:none !important}
+  /* language switching */
+  [data-lang="en"] [lang="pt"],[data-lang="en"] [lang="es"],
+  [data-lang="pt"] [lang="en"],[data-lang="pt"] [lang="es"],
+  [data-lang="es"] [lang="en"],[data-lang="es"] [lang="pt"]{display:none!important}
 
   /* header */
-  header{position:sticky;top:0;z-index:10;background:rgba(251,247,241,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
-  .brand{font-family:var(--serif);font-weight:600;font-size:21px;color:var(--ink);text-decoration:none;white-space:nowrap}
-  .br{color:var(--saffron)}
-  nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
-  nav a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}
-  nav a:hover{color:var(--teal)}
-  .lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
-  .lang button{border:0;background:transparent;font:600 13px var(--sans);letter-spacing:.04em;color:var(--muted);padding:6px 11px;border-radius:999px;cursor:pointer}
-  .lang button[aria-pressed="true"]{background:var(--teal);color:#fff}
-  .right{display:flex;align-items:center;gap:26px}
+  .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+  .logo img{height:44px;width:auto}
+  .nav{display:flex;align-items:center;gap:28px}
+  .nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+  .nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+  .nav a:hover{color:var(--navy)}
+  .lang{display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px}
+  .lang button{border:0;background:none;font:600 12.5px var(--font);letter-spacing:.06em;color:var(--muted);padding:6px 10px;border-radius:999px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:10px;font:600 16px var(--font);text-decoration:none;padding:14px 22px;border-radius:12px;border:1.5px solid transparent;transition:transform .15s ease,background .15s ease,color .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn .arr{width:18px;height:18px}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{background:var(--navy-700)}
+  .btn-line{border-color:var(--ink);color:var(--ink)}
+  .btn-line:hover{background:var(--ink);color:#fff}
+  .btn-white{background:#fff;color:var(--navy)}
 
   /* hero */
-  .hero{padding:72px 0 64px}
-  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
-  .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);background:var(--teal-soft);padding:6px 12px;border-radius:999px;margin-bottom:22px}
-  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0}
-  h1{font-size:clamp(38px,5.4vw,60px);letter-spacing:-.01em}
-  h1 em{font-style:normal;color:var(--teal)}
-  .lead{font-size:19px;color:var(--muted);margin:22px 0 32px;max-width:34em}
+  .hero{padding:84px 0 88px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin-bottom:22px}
+  h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.015em}
+  h1{font-weight:300;font-size:clamp(42px,6vw,74px)}
+  h1 strong{font-weight:800;color:var(--navy)}
+  .lead{font-size:20px;color:var(--muted);max-width:33em;margin:26px 0 36px}
   .actions{display:flex;flex-wrap:wrap;gap:12px}
-  .btn{display:inline-flex;align-items:center;gap:8px;font:600 16px var(--sans);text-decoration:none;padding:14px 22px;border-radius:12px;transition:transform .15s ease, background .15s ease}
-  .btn:hover{transform:translateY(-1px)}
-  .btn-primary{background:var(--teal);color:#fff}
-  .btn-primary:hover{background:var(--teal-dark)}
-  .btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
-  .btn-saffron{background:var(--saffron);color:#1E2A2F}
-  .btn-saffron:hover{background:#DA8220}
+  .dots{width:100%;max-width:380px;justify-self:center}
+  .dots svg{width:100%;height:auto;overflow:visible}
+  .dots circle{fill:var(--navy);transform-box:fill-box;transform-origin:center;animation:breathe 6s ease-in-out infinite}
+  .dots .d2{animation-delay:-1.5s} .dots .d3{animation-delay:-3s} .dots .d4{animation-delay:-4.5s}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(.86)}}
 
-  .mark{position:relative;aspect-ratio:1/1;border-radius:32px;background:var(--teal);overflow:hidden;display:grid;place-items:center;box-shadow:0 30px 60px -30px rgba(15,92,90,.55)}
-  .mark .word{font-family:var(--serif);font-weight:600;color:#fff;font-size:clamp(84px,11vw,140px);letter-spacing:-.02em;position:relative;z-index:2}
-  .mark .word .br{color:var(--saffron)}
-  .mark .lights{position:absolute;inset:0;z-index:1}
-  .mark .lights span{position:absolute;width:10px;height:10px;border-radius:50%;background:#F7C873;box-shadow:0 0 18px 6px rgba(247,200,115,.45);opacity:.85}
-  .mark .ring{position:absolute;border:1.5px solid rgba(255,255,255,.14);border-radius:50%}
+  /* about band */
+  .about{background:var(--navy);color:#fff;padding:88px 0}
+  .kicker{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px;color:var(--navy)}
+  .about .kicker{color:#9FB6D6}
+  .mission{font-weight:300;font-size:clamp(24px,3vw,36px);line-height:1.3;max-width:28em;margin:0}
+  .mission strong{font-weight:600}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;border-top:1px solid rgba(255,255,255,.18);padding-top:32px}
+  .fact-n{font-weight:800;font-size:34px;line-height:1}
+  .fact-l{color:#C9D6E8;font-size:15px;margin-top:8px}
 
-  /* sections */
-  section{padding:76px 0}
-  .section-head{max-width:40em;margin-bottom:40px}
-  .kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--saffron);margin-bottom:12px}
-  h2{font-size:clamp(30px,3.6vw,42px)}
-  .section-head p{color:var(--muted);font-size:18px;margin:16px 0 0}
+  /* activities */
+  .acts{background:var(--tint);padding:96px 0}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:44px}
+  h2{font-weight:300;font-size:clamp(32px,4vw,48px)}
+  h2 strong{font-weight:800}
+  .head p{color:var(--muted);max-width:28em;margin:0;font-size:18px}
+  .bk{font-weight:200;color:var(--navy);margin:0 .015em}
+  .in{color:var(--navy)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .act{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px 28px 28px;display:flex;flex-direction:column}
+  .act-mark{min-height:64px;display:flex;flex-direction:column;justify-content:flex-start}
+  .wm{font-weight:800;font-size:30px;letter-spacing:-.01em;line-height:1;color:var(--ink)}
+  .wm-sub{display:block;font-weight:300;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin-top:8px}
+  .act-tag{display:inline-block;align-self:flex-start;font-size:13px;font-weight:600;color:var(--navy);background:var(--navy-50);border-radius:999px;padding:5px 12px;margin:18px 0 14px}
+  .act p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
+  .act p b{color:var(--ink)}
 
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px}
-  .card .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:20px}
-  .card:nth-child(1) .ico{background:var(--teal-soft);color:var(--teal)}
-  .card:nth-child(2) .ico{background:#EDE7F6;color:#5B3F95}
-  .card:nth-child(3) .ico{background:var(--saffron-soft);color:#B5631A}
-  .card h3{font-size:23px;margin-bottom:10px}
-  .card p{margin:0;color:var(--muted)}
-
+  /* join + donate */
+  .cta{padding:96px 0 40px}
   .split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .panel{border-radius:24px;padding:44px 40px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:320px}
-  .panel p{font-size:18px;margin:14px 0 0}
-  .panel-join{background:var(--teal);color:#fff}
-  .panel-join p{color:rgba(255,255,255,.82)}
-  .panel-join .kicker{color:#F7C873}
-  .panel-join .btn{background:#fff;color:var(--teal)}
-  .panel-donate{background:var(--saffron-soft);border:1px solid #F3D7B3}
-  .panel-donate p{color:#5E4A33}
-  .panel-donate .kicker{color:#B5631A}
+  .panel{border-radius:24px;padding:46px 42px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+  .panel p{font-size:18px;margin:16px 0 0}
+  .p-join{background:var(--navy);color:#fff}
+  .p-join .kicker{color:#9FB6D6}
+  .p-join p{color:#D5E0EE}
+  .p-donate{border:1.5px solid var(--ink)}
+  .p-donate p{color:var(--muted)}
 
-  .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
-  .contact dl{margin:0;display:grid;gap:22px}
-  .contact dt{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-  .contact dd{margin:0;font-size:19px}
-  .contact dd a{text-decoration:none;font-weight:600}
-  .contact address{font-style:normal}
+  /* follow + contact */
+  .info{padding:56px 0 96px}
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .box{border:1px solid var(--line);border-radius:24px;padding:40px 42px}
+  .box h2{font-size:clamp(28px,3vw,36px)}
+  .social{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .social .btn{padding:12px 18px}
+  dl{margin:24px 0 0;display:grid;gap:20px}
+  dt{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  dd{margin:0;font-size:19px}
+  dd a{font-weight:600;text-decoration:none}
+  address{font-style:normal}
 
-  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
-  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  /* footer */
+  footer{background:var(--tint);color:var(--muted);padding:44px 0 48px;font-size:14px;border-top:1px solid var(--line)}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+  .foot img{height:40px;width:auto}
+  .foot a{color:var(--ink);text-decoration:none;font-weight:600}
+  .foot-links{display:flex;gap:20px;flex-wrap:wrap}
 
-  @media (max-width:880px){
-    nav{display:none}
-    .hero{padding:44px 0 40px}
-    .hero-grid,.contact{grid-template-columns:1fr;gap:36px}
-    .mark{max-width:360px;width:100%;margin:0 auto}
-    .cards,.split{grid-template-columns:1fr}
-    section{padding:56px 0}
-    .panel{padding:34px 28px;min-height:0}
+  @media (max-width:960px){
+    .nav ul{display:none}
+    .hero{padding:48px 0 60px}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .dots{max-width:220px;justify-self:start;order:-1}
+    .grid{grid-template-columns:1fr 1fr}
+    .split,.info-grid{grid-template-columns:1fr}
   }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+  @media (max-width:620px){
+    body{font-size:16px}
+    .logo img{height:38px}
+    .grid,.facts{grid-template-columns:1fr}
+    .facts{gap:18px}
+    .about,.acts{padding:64px 0}
+    .cta{padding:64px 0 24px}
+    .panel,.box{padding:32px 26px}
+    .dots{max-width:150px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dots circle{animation:none}.btn{transition:none}}
 </style>
 </head>
 <body>
 
-<header>
+<header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="Guimarães [IN]volve">Guimarães <span class="br">[</span>IN<span class="br">]</span>volve</a>
-    <div class="right">
-      <nav aria-label="Main">
-        <ul>
-          <li><a href="#about"><span lang="en">About</span><span lang="pt">Quem somos</span></a></li>
-          <li><a href="#join"><span lang="en">Join</span><span lang="pt">Ser membro</span></a></li>
-          <li><a href="#donate"><span lang="en">Donate</span><span lang="pt">Donativos</span></a></li>
-          <li><a href="#contact"><span lang="en">Contact</span><span lang="pt">Contacto</span></a></li>
-        </ul>
-      </nav>
+    <a class="logo" href="#top"><img src="logo.png" alt="Guimarães [IN]volve" width="112" height="44"></a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="#about"><span lang="en">About</span><span lang="pt">Quem somos</span><span lang="es">Quiénes somos</span></a></li>
+        <li><a href="#activities"><span lang="en">Activities</span><span lang="pt">Atividades</span><span lang="es">Actividades</span></a></li>
+        <li><a href="#join"><span lang="en">Join</span><span lang="pt">Ser membro</span><span lang="es">Hazte socio</span></a></li>
+        <li><a href="#donate"><span lang="en">Donate</span><span lang="pt">Donativos</span><span lang="es">Donar</span></a></li>
+        <li><a href="#contact"><span lang="en">Contact</span><span lang="pt">Contacto</span><span lang="es">Contacto</span></a></li>
+      </ul>
       <div class="lang" role="group" aria-label="Language / Idioma">
-        <button type="button" class="lang-btn" data-set="en" aria-pressed="true">EN</button>
-        <button type="button" class="lang-btn" data-set="pt" aria-pressed="false">PT</button>
+        <button type="button" data-set="en" aria-pressed="true">EN</button>
+        <button type="button" data-set="pt" aria-pressed="false">PT</button>
+        <button type="button" data-set="es" aria-pressed="false">ES</button>
       </div>
-    </div>
+    </nav>
   </div>
 </header>
 
 <main id="top">
 
-  <!-- HERO -->
-  <div class="hero">
+  <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow"><span lang="en">Association · Guimarães, Portugal</span><span lang="pt">Associação · Guimarães, Portugal</span></span>
-        <h1>
-          <span lang="en">Making Guimarães <em>home</em> — together.</span>
-          <span lang="pt">Fazer de Guimarães a nossa <em>casa</em> — juntos.</span>
-        </h1>
-        <p class="lead">
-          <span lang="en">Guimarães [IN]volve is an association that supports the migrant community living in Guimarães and brings people of every background together.</span>
-          <span lang="pt">A Guimarães [IN]volve é uma associação que apoia a comunidade migrante a viver em Guimarães e junta pessoas de todas as origens.</span>
-        </p>
+        <div class="eyebrow"><span lang="en">Non-profit association · Guimarães · since 2023</span><span lang="pt">Associação sem fins lucrativos · Guimarães · desde 2023</span><span lang="es">Asociación sin ánimo de lucro · Guimarães · desde 2023</span></div>
+        <h1><span lang="en">Making Guimarães <strong>home</strong>, together.</span><span lang="pt">Fazer de Guimarães a nossa <strong>casa</strong>, juntos.</span><span lang="es">Hacer de Guimarães nuestro <strong>hogar</strong>, juntos.</span></h1>
+        <p class="lead"><span lang="en">Guimarães <span class="nb">[IN]volve</span> brings migrants, refugees and locals together through language, culture and community, so that everyone who lives here can feel part of the city.</span><span lang="pt">A Guimarães <span class="nb">[IN]volve</span> junta migrantes, refugiados e vimaranenses através da língua, da cultura e da comunidade, para que todos os que aqui vivem se sintam parte da cidade.</span><span lang="es">Guimarães <span class="nb">[IN]volve</span> une a migrantes, refugiados y vecinos de la ciudad a través del idioma, la cultura y la comunidad, para que todas las personas que viven aquí se sientan parte de Guimarães.</span></p>
         <div class="actions">
-          <a class="btn btn-primary" href="#join"><span lang="en">Become a member</span><span lang="pt">Tornar-me membro</span></a>
-          <a class="btn btn-ghost" href="#donate"><span lang="en">Support our work</span><span lang="pt">Apoiar a associação</span></a>
+          <a class="btn btn-navy" href="#join"><span lang="en">Become a member</span><span lang="pt">Tornar-me membro</span><span lang="es">Hacerme socio</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-line" href="#activities"><span lang="en">See our activities</span><span lang="pt">Ver as atividades</span><span lang="es">Ver las actividades</span></a>
         </div>
       </div>
-      <div class="mark" aria-hidden="true">
-        <div class="lights">
-          <i class="ring" style="width:78%;height:78%;left:11%;top:11%"></i>
-          <i class="ring" style="width:118%;height:118%;left:-9%;top:-9%"></i>
-          <span style="left:14%;top:18%"></span>
-          <span style="left:80%;top:12%;width:7px;height:7px"></span>
-          <span style="left:88%;top:58%"></span>
-          <span style="left:9%;top:72%;width:7px;height:7px"></span>
-          <span style="left:62%;top:86%"></span>
-          <span style="left:30%;top:90%;width:6px;height:6px"></span>
-        </div>
-        <div class="word"><span class="br">[</span>IN<span class="br">]</span></div>
-      </div>
+      <div class="dots"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="d1" cx="50" cy="19" r="15"/><circle class="d2" cx="19" cy="50" r="15"/><circle class="d3" cx="81" cy="50" r="15"/><circle class="d4" cx="50" cy="81" r="15"/></svg></div>
     </div>
-  </div>
+  </section>
 
-  <!-- ABOUT -->
-  <section id="about">
+  <section class="about" id="about">
     <div class="wrap">
-      <div class="section-head">
-        <div class="kicker"><span lang="en">What we do</span><span lang="pt">O que fazemos</span></div>
-        <h2><span lang="en">A community for people who chose Guimarães.</span><span lang="pt">Uma comunidade para quem escolheu Guimarães.</span></h2>
+      <div class="kicker"><span lang="en">Who we are</span><span lang="pt">Quem somos</span><span lang="es">Quiénes somos</span></div>
+      <p class="mission"><span lang="en">We promote the <strong>social, cultural and economic integration</strong> of immigrants and refugees in Guimarães — offering support, guidance and resources, and building equal opportunities, intercultural understanding and cooperation between communities.</span><span lang="pt">Promovemos a <strong>integração social, cultural e económica</strong> de imigrantes e refugiados em Guimarães — com apoio, orientação e recursos, e construindo igualdade de oportunidades, compreensão intercultural e cooperação entre comunidades.</span><span lang="es">Promovemos la <strong>integración social, cultural y económica</strong> de inmigrantes y refugiados en Guimarães — ofreciendo apoyo, orientación y recursos, y construyendo igualdad de oportunidades, comprensión intercultural y cooperación entre comunidades.</span></p>
+      <div class="facts">
+        <div><div class="fact-n">2023</div><div class="fact-l"><span lang="en">Founded in Guimarães</span><span lang="pt">Fundada em Guimarães</span><span lang="es">Fundada en Guimarães</span></div></div>
+        <div><div class="fact-n">6</div><div class="fact-l"><span lang="en">Community programmes</span><span lang="pt">Programas comunitários</span><span lang="es">Programas comunitarios</span></div></div>
+        <div><div class="fact-n">EN · PT · ES</div><div class="fact-l"><span lang="en">We speak your language</span><span lang="pt">Falamos a sua língua</span><span lang="es">Hablamos tu idioma</span></div></div>
       </div>
-      <div class="cards">
-        <article class="card">
-          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/></svg></div>
-          <h3><span lang="en">Support</span><span lang="pt">Apoio</span></h3>
-          <p><span lang="en">A place to ask for help and find your way around life in Guimarães.</span><span lang="pt">Um sítio onde pedir ajuda e encontrar o caminho na vida em Guimarães.</span></p>
+    </div>
+  </section>
+
+  <section class="acts" id="activities">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="kicker"><span lang="en">Activities</span><span lang="pt">Atividades</span><span lang="es">Actividades</span></div>
+          <h2><span lang="en">Six ways to get <strong><span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>volved</strong></span><span lang="pt">Seis formas de <strong>participar</strong></span><span lang="es">Seis formas de <strong>participar</strong></span></h2>
+        </div>
+        <p><span lang="en">Informal, welcoming spaces to practise languages, share cultures and discover the city.</span><span lang="pt">Espaços informais e acolhedores para praticar línguas, partilhar culturas e descobrir a cidade.</span><span lang="es">Espacios informales y acogedores para practicar idiomas, compartir culturas y descubrir la ciudad.</span></p>
+      </div>
+      <div class="grid">
+        <article class="act">
+          <h3 class="act-mark"><span class="wm" aria-label="SPEAK[IN]G">SPEAK<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G</span></h3>
+          <div class="act-tag"><span lang="en">2 Portuguese groups · 1 English group</span><span lang="pt">2 grupos de português · 1 de inglês</span><span lang="es">2 grupos de portugués · 1 de inglés</span></div>
+          <p lang="en"><b>SPEAK[IN]G</b> is a language-sharing project that promotes language learning and cultural exchange through conversation groups. The initiative creates informal and welcoming spaces where participants can practice different languages, strengthening integration and inclusion within the community. Currently, two Portuguese language groups and one English language group are active.</p><p lang="pt">O <b>SPEAK[IN]G</b> é um projeto de partilha de línguas que promove a aprendizagem linguística e o intercâmbio cultural através de grupos de conversação. A iniciativa cria espaços informais e acolhedores onde os participantes podem praticar diferentes idiomas, reforçando a integração e a inclusão na comunidade. Atualmente, estão em funcionamento dois grupos de língua portuguesa e um grupo de língua inglesa.</p><p lang="es"><b>SPEAK[IN]G</b> es un proyecto de intercambio de idiomas que promueve el aprendizaje lingüístico y el intercambio cultural a través de grupos de conversación. La iniciativa crea espacios informales y acogedores donde los participantes pueden practicar diferentes lenguas, reforzando la integración y la inclusión en la comunidad. Actualmente, están en funcionamiento dos grupos de lengua portuguesa y un grupo de lengua inglesa.</p>
         </article>
-        <article class="card">
-          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15 14.2c2.6-.4 4.8 1.2 5.5 4.3"/></svg></div>
-          <h3><span lang="en">Community</span><span lang="pt">Comunidade</span></h3>
-          <p><span lang="en">Members stay in touch through our WhatsApp group: news, questions, invitations and friendly faces.</span><span lang="pt">Os membros mantêm-se em contacto no nosso grupo de WhatsApp: notícias, dúvidas, convites e caras amigas.</span></p>
+        <article class="act">
+          <h3 class="act-mark"><span class="wm" aria-label="READ[IN]G">READ<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G</span><span class="wm-sub">Community Library</span></h3>
+          <div class="act-tag"><span lang="en">At Robina’s · Triângulo shopping centre</span><span lang="pt">No Robina’s · Centro Comercial Triângulo</span><span lang="es">En Robina’s · Centro Comercial Triângulo</span></div>
+          <p lang="en">The <b>READ[IN]G Community Library</b> is a community library that promotes access to reading and the sharing of books within the community. The space offers books that people can read, exchange, and circulate among participants, encouraging reading habits and intercultural interaction. The library is located at <b>Robina’s</b>, in the <b>Triângulo Shopping Center</b>.</p><p lang="pt">A <b>READ[IN]G Community Library</b> é uma biblioteca comunitária que promove o acesso à leitura e a partilha de livros na comunidade. O espaço disponibiliza livros para que as pessoas possam ler, trocar e circular entre participantes, incentivando hábitos de leitura e convivência intercultural. A biblioteca encontra-se localizada nas instalações do <b>Robina’s</b>, no <b>Centro Comercial Triângulo</b>.</p><p lang="es">La <b>READ[IN]G Community Library</b> es una biblioteca comunitaria que promueve el acceso a la lectura y el intercambio de libros dentro de la comunidad. El espacio ofrece libros para que las personas puedan leer, intercambiar y compartir entre participantes, fomentando el hábito de la lectura y la convivencia intercultural. La biblioteca está ubicada en las instalaciones de <b>Robina’s</b>, en el <b>Centro Comercial Triângulo</b>.</p>
         </article>
-        <article class="card">
-          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.6 2 2.4 3.6 2.4 5a2.4 2.4 0 0 1-4.8 0c0-1.4.8-3 2.4-5z"/><path d="M4 14h16c-.8 3.5-3.9 6-8 6s-7.2-2.5-8-6z"/></svg></div>
-          <h3><span lang="en">Celebrations</span><span lang="pt">Celebrações</span></h3>
-          <p><span lang="en">We celebrate together. Our yearly Diwali dinner reached its 4th edition in 2026.</span><span lang="pt">Celebramos juntos. O nosso jantar anual de Diwali chegou à 4.ª edição em 2026.</span></p>
+        <article class="act">
+          <h3 class="act-mark"><span class="wm" aria-label="TALK[IN]G">TALK<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G</span></h3>
+          <div class="act-tag"><span lang="en">1 hour · Portuguese only</span><span lang="pt">1 hora · só em português</span><span lang="es">1 hora · solo en portugués</span></div>
+          <p lang="en"><b>TALK[IN]G</b> consists of one-hour conversation sessions in which participants are only allowed to speak Portuguese. The initiative promotes oral practice, builds confidence in speaking, and supports linguistic integration by creating an informal and welcoming space to improve communication in Portuguese.</p><p lang="pt">O <b>TALK[IN]G</b> consiste em sessões de conversação com duração de uma hora, onde os participantes comunicam exclusivamente em língua portuguesa. A iniciativa promove a prática oral, o desenvolvimento da confiança na fala e a integração linguística, criando um espaço informal e acolhedor para melhorar a comunicação em português.</p><p lang="es"><b>TALK[IN]G</b> consiste en sesiones de conversación de una hora en las que los participantes solo pueden hablar en portugués. La iniciativa promueve la práctica oral, refuerza la confianza al expresarse y apoya la integración lingüística, creando un espacio informal y acogedor para mejorar la comunicación en portugués.</p>
+        </article>
+        <article class="act">
+          <h3 class="act-mark"><span class="wm" aria-label="WALK[IN]G">WALK<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G</span></h3>
+          <div class="act-tag"><span lang="en">Guimarães city centre</span><span lang="pt">Centro da cidade</span><span lang="es">Centro de la ciudad</span></div>
+          <p lang="en"><b>WALK[IN]G</b> consists of organized walks, mainly held in the city center, allowing participants to explore Guimarães and its main monuments. The initiative promotes community interaction, cultural integration, and local heritage awareness through accessible and informal walking tours.</p><p lang="pt">O <b>WALK[IN]G</b> consiste em caminhadas organizadas, realizadas maioritariamente no centro da cidade, com o objetivo de permitir aos participantes descobrir Guimarães e os seus principais monumentos. A iniciativa promove o convívio comunitário, a integração cultural e o conhecimento do património local através de passeios acessíveis e informais.</p><p lang="es"><b>WALK[IN]G</b> consiste en caminatas organizadas, realizadas principalmente en el centro de la ciudad, con el objetivo de que los participantes puedan descubrir Guimarães y sus principales monumentos. La iniciativa promueve la convivencia comunitaria, la integración cultural y el conocimiento del patrimonio local mediante paseos accesibles e informales.</p>
+        </article>
+        <article class="act">
+          <h3 class="act-mark"><span class="wm" aria-label="TAST[IN]G">TAST<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G</span><span class="wm-sub">World Food Experience</span></h3>
+          <div class="act-tag"><span lang="en">Dishes from home</span><span lang="pt">Pratos dos nossos países</span><span lang="es">Platos de nuestros países</span></div>
+          <p lang="en"><b>TAST[IN]G – World Food Experience</b> is an intercultural initiative where members are invited to cook and share traditional dishes from their countries of origin. The activity promotes cultural exchange through food, strengthening community interaction, respect for diversity, and social connections among participants.</p><p lang="pt">O <b>TAST[IN]G – World Food Experience</b> é uma iniciativa intercultural onde os membros são convidados a cozinhar e partilhar pratos típicos dos seus países de origem. A atividade promove a troca cultural através da gastronomia, fortalecendo o convívio comunitário, o respeito pela diversidade e a criação de laços entre participantes.</p><p lang="es"><b>TAST[IN]G – World Food Experience</b> es una iniciativa intercultural en la que los miembros son invitados a cocinar y compartir platos tradicionales de sus países de origen. La actividad promueve el intercambio cultural a través de la gastronomía, fortaleciendo la convivencia comunitaria, el respeto por la diversidad y los vínculos entre los participantes.</p>
+        </article>
+        <article class="act">
+          <h3 class="act-mark"><span class="wm" aria-label="TRAVEL[IN]G">TRAVEL<span class="bk">[</span><span class="in">IN</span><span class="bk">]</span>G</span></h3>
+          <div class="act-tag"><span lang="en">Short talks about our countries</span><span lang="pt">Apresentações sobre os nossos países</span><span lang="es">Presentaciones sobre nuestros países</span></div>
+          <p lang="en"><b>TRAVEL[IN]G</b> is an intercultural activity where members of Guimarães [IN]volve are invited to give short presentations about their countries of origin, sharing traditions, customs, and a bit of their language. The initiative promotes mutual understanding, respect for diversity, and closer connections among participants through cultural exchange.</p><p lang="pt">O <b>TRAVEL[IN]G</b> é uma atividade intercultural onde os membros da Guimarães [IN]volve são convidados a fazer pequenas apresentações sobre os seus países de origem, partilhando tradições, costumes e um pouco da sua língua. A iniciativa promove o conhecimento mútuo, o respeito pela diversidade e a aproximação entre participantes através da troca cultural.</p><p lang="es"><b>TRAVEL[IN]G</b> es una actividad intercultural en la que los miembros de Guimarães [IN]volve son invitados a realizar pequeñas presentaciones sobre sus países de origen, compartiendo tradiciones, costumbres y un poco de su idioma. La iniciativa promueve el conocimiento mutuo, el respeto por la diversidad y la conexión entre participantes a través del intercambio cultural.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- JOIN + DONATE -->
-  <section style="padding-top:0">
+  <section class="cta">
     <div class="wrap split">
-      <div class="panel panel-join" id="join">
+      <div class="panel p-join" id="join">
         <div>
-          <div class="kicker"><span lang="en">Become a member</span><span lang="pt">Ser membro</span></div>
-          <h2><span lang="en">Join [IN]volve</span><span lang="pt">Junte-se à [IN]volve</span></h2>
-          <p><span lang="en">Joining takes two minutes: fill in the membership form and we will welcome you into our community.</span><span lang="pt">Inscrever-se demora dois minutos: preencha o formulário de membro e damos-lhe as boas-vindas à nossa comunidade.</span></p>
+          <div class="kicker"><span lang="en">Membership</span><span lang="pt">Ser membro</span><span lang="es">Hazte socio</span></div>
+          <h2><span lang="en">Join us</span><span lang="pt">Junte-se a nós</span><span lang="es">Únete</span></h2>
+          <p><span lang="en">Fill in the short membership form — it’s in English, Portuguese and Spanish. If you wish, we’ll add you to our WhatsApp community, where we share news and invitations.</span><span lang="pt">Preencha o formulário de inscrição — está em português, inglês e espanhol. Se quiser, juntamo-lo ao nosso grupo de WhatsApp, onde partilhamos notícias e convites.</span><span lang="es">Rellena el formulario de inscripción — está en español, portugués e inglés. Si lo deseas, te añadimos a nuestro grupo de WhatsApp, donde compartimos noticias e invitaciones.</span></p>
         </div>
-        <div>
-          <!-- TODO: replace this mailto link with the membership Google Form link -->
-          <a class="btn" href="mailto:info@guimaraesinvolve.pt?subject=Membership%20%2F%20Inscri%C3%A7%C3%A3o" id="members-link"><span lang="en">Membership form</span><span lang="pt">Formulário de membro</span> →</a>
-        </div>
+        <div><a class="btn btn-white" href="https://docs.google.com/forms/d/e/1FAIpQLSfqS1qy7UVLXuaqbbHHXOKmBtfybcYGpXMQYNneeWEWSd7ChQ/viewform" target="_blank" rel="noopener"><span lang="en">Membership form</span><span lang="pt">Formulário de inscrição</span><span lang="es">Formulario de inscripción</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h8v8M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
-      <div class="panel panel-donate" id="donate">
+      <div class="panel p-donate" id="donate">
         <div>
-          <div class="kicker"><span lang="en">Support us</span><span lang="pt">Apoie-nos</span></div>
-          <h2><span lang="en">Make a donation</span><span lang="pt">Fazer um donativo</span></h2>
-          <p><span lang="en">Every donation helps us keep our activities going. Fill in the donation form — the bank details are there — and we will email you a receipt.</span><span lang="pt">Cada donativo ajuda-nos a manter as nossas atividades. Preencha o formulário de donativo — os dados bancários estão lá — e enviamos-lhe um recibo por email.</span></p>
+          <div class="kicker"><span lang="en">Support us</span><span lang="pt">Apoie-nos</span><span lang="es">Apóyanos</span></div>
+          <h2><span lang="en">Make a donation</span><span lang="pt">Fazer um donativo</span><span lang="es">Haz un donativo</span></h2>
+          <p><span lang="en">Every donation helps keep our activities going. Fill in the donation form — you’ll find the bank details there — and we’ll email you a receipt.</span><span lang="pt">Cada donativo ajuda a manter as nossas atividades. Preencha o formulário de donativo — tem lá os dados bancários — e enviamos-lhe um recibo por email.</span><span lang="es">Cada donativo nos ayuda a mantener nuestras actividades. Rellena el formulario de donativo — allí encontrarás los datos bancarios — y te enviaremos un recibo por email.</span></p>
         </div>
-        <div>
-          <a class="btn btn-saffron" href="https://docs.google.com/forms/d/e/1FAIpQLSc_WuW-X6BHvYSgc-hxBKYThUlmO6bV08jWnEnX2zbLb27_mQ/viewform" target="_blank" rel="noopener"><span lang="en">Donation form</span><span lang="pt">Formulário de donativo</span> →</a>
-        </div>
+        <div><a class="btn btn-navy" href="https://docs.google.com/forms/d/e/1FAIpQLSc_WuW-X6BHvYSgc-hxBKYThUlmO6bV08jWnEnX2zbLb27_mQ/viewform" target="_blank" rel="noopener"><span lang="en">Donation form</span><span lang="pt">Formulário de donativo</span><span lang="es">Formulario de donativo</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h8v8M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact" style="padding-top:20px">
-    <div class="wrap contact">
-      <div class="section-head" style="margin-bottom:0">
-        <div class="kicker"><span lang="en">Contact</span><span lang="pt">Contacto</span></div>
-        <h2><span lang="en">Get in touch</span><span lang="pt">Fale connosco</span></h2>
-        <p><span lang="en">Questions, ideas or want to help? Send us an email — we reply in English and Portuguese.</span><span lang="pt">Dúvidas, ideias ou vontade de ajudar? Envie-nos um email — respondemos em inglês e em português.</span></p>
+  <section class="info">
+    <div class="wrap info-grid">
+      <div class="box">
+        <div class="kicker"><span lang="en">Follow us</span><span lang="pt">Siga-nos</span><span lang="es">Síguenos</span></div>
+        <h2><span lang="en">See what we’re up to</span><span lang="pt">Veja o que andamos a fazer</span><span lang="es">Mira lo que estamos haciendo</span></h2>
+        <div class="social">
+          <a class="btn btn-line" href="https://www.instagram.com/guimaraesinvolve/" target="_blank" rel="noopener">Instagram · @guimaraesinvolve<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h8v8M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-line" href="https://www.facebook.com/guimaraesinvolve" target="_blank" rel="noopener">Facebook<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h8v8M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
       </div>
-      <dl>
-        <div>
-          <dt>Email</dt>
-          <dd><a href="mailto:info@guimaraesinvolve.pt">info@guimaraesinvolve.pt</a></dd>
-        </div>
-        <div>
-          <dt><span lang="en">Registered office</span><span lang="pt">Sede</span></dt>
-          <dd><address>Rua de S. Cipriano, 341, Tabuadelo<br>4835-461 Guimarães, Portugal</address></dd>
-        </div>
-      </dl>
+      <div class="box" id="contact">
+        <div class="kicker"><span lang="en">Contact</span><span lang="pt">Contacto</span><span lang="es">Contacto</span></div>
+        <h2><span lang="en">Get in touch</span><span lang="pt">Fale connosco</span><span lang="es">Contáctanos</span></h2>
+        <dl>
+          <div><dt>Email</dt><dd><a href="mailto:info@guimaraesinvolve.pt">info@guimaraesinvolve.pt</a></dd></div>
+          <div><dt><span lang="en">Registered office</span><span lang="pt">Sede</span><span lang="es">Sede social</span></dt><dd><address>Rua de S. Cipriano, 341, Tabuadelo<br>4835-461 Guimarães, Portugal</address></dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>© <span id="year">2026</span> Guimarães [IN]volve</span>
-    <span>NIF 517743450</span>
+  <div class="wrap foot">
+    <img src="logo.png" alt="Guimarães [IN]volve" width="101" height="40" loading="lazy">
+    <div class="foot-links">
+      <a href="https://www.instagram.com/guimaraesinvolve/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/guimaraesinvolve" target="_blank" rel="noopener">Facebook</a>
+      <a href="mailto:info@guimaraesinvolve.pt">info@guimaraesinvolve.pt</a>
+    </div>
+    <div>© <span id="year">2026</span> Guimarães [IN]volve · NIF 517743450</div>
   </div>
 </footer>
 
 <script>
 (function () {
   var root = document.documentElement;
-  var buttons = document.querySelectorAll('.lang-btn');
+  var btns = document.querySelectorAll('.lang button');
+  var ok = {en: 1, pt: 1, es: 1};
   function setLang(l) {
+    if (!ok[l]) l = 'en';
     root.setAttribute('data-lang', l);
-    root.setAttribute('lang', l === 'pt' ? 'pt-PT' : 'en');
-    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === l)); });
+    root.setAttribute('lang', l === 'pt' ? 'pt-PT' : l);
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === l)); });
     try { localStorage.setItem('involve-lang', l); } catch (e) {}
   }
-  var fromUrl = null;
-  try { fromUrl = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-  var saved = null;
+  var q = null, saved = null;
+  try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
   try { saved = localStorage.getItem('involve-lang'); } catch (e) {}
-  setLang(fromUrl === 'pt' || fromUrl === 'en' ? fromUrl : (saved === 'pt' ? 'pt' : 'en'));
-  buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-set')); }); });
+  setLang(q || saved || 'en');
+  btns.forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-set')); }); });
   var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
 })();
 </script>
